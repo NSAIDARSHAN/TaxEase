@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Details - TaxEase Direct Tax Portal</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/dashboard.html" class="nav-brand">
+                    <div class="brand-icon">₹</div>
+                    <span>TaxEase</span>
+                </a>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="sidebar-heading">MAIN WORKSPACE</li>
+                <li class="sidebar-item"><a href="/dashboard.html" class="sidebar-link"><span class="icon">📊</span> Overview</a></li>
+                <li class="sidebar-item"><a href="/calculator.html" class="sidebar-link"><span class="icon">🧮</span> Tax Calculator</a></li>
+                <li class="sidebar-item"><a href="/comparison.html" class="sidebar-link"><span class="icon">⚖️</span> Regime Optimizer</a></li>
+
+                <li class="sidebar-heading">MANAGEMENT</li>
+                <li class="sidebar-item"><a href="/income.html" class="sidebar-link"><span class="icon">💼</span> Income Streams</a></li>
+                <li class="sidebar-item"><a href="/deductions.html" class="sidebar-link"><span class="icon">🛡️</span> Deductions & 80C</a></li>
+                <li class="sidebar-item"><a href="/documents.html" class="sidebar-link"><span class="icon">📁</span> Tax Documents</a></li>
+                <li class="sidebar-item"><a href="/history.html" class="sidebar-link active"><span class="icon">📜</span> Saved Assessments</a></li>
+                <li class="sidebar-item"><a href="/reports.html" class="sidebar-link"><span class="icon">📄</span> Tax Statements</a></li>
+
+                <li class="sidebar-heading">TOOLS & AI</li>
+                <li class="sidebar-item"><a href="/ai-assistant.html" class="sidebar-link"><span class="icon">🤖</span> AI Assistant</a></li>
+                <li class="sidebar-item"><a href="/notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications</a></li>
+                <li class="sidebar-item"><a href="/profile.html" class="sidebar-link"><span class="icon">👤</span> Taxpayer Profile</a></li>
+                <li class="sidebar-item"><a href="/settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="user-avatar">U</div>
+                        <div class="user-info">
+                            <div class="user-name">Taxpayer</div>
+                            <div class="user-role">Resident User</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="handleLogout()" title="Sign Out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title">Assessment Itemized Breakdown</div>
+                <div class="topbar-actions">
+                    <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ Print Assessment</button>
+                    <button class="btn btn-danger btn-sm" id="deleteCurrentCalcBtn" style="display:none;" onclick="handleDeleteCurrentCalc()">🗑️ Delete Assessment</button>
+                    <a href="/history.html" class="btn btn-outline btn-sm">← Back to Ledger</a>
+                </div>
+            </header>
+
+            <main class="content-body" style="max-width: 960px;">
+                <!-- Header Summary Card -->
+                <div class="card" style="margin-bottom: 1.5rem; border-top: 3px solid var(--primary);">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+                        <div>
+                            <span class="badge badge-primary" id="detRegime">NEW REGIME</span>
+                            <h2 style="margin: 0.35rem 0;" id="detHeading">Assessment Summary</h2>
+                            <div style="font-size: 0.8125rem; color: var(--text-subtle);">
+                                Taxpayer: <strong id="detTaxpayerName">Taxpayer</strong> |
+                                PAN: <span class="mono font-bold" id="detTaxpayerPan">-</span><br>
+                                Reference UUID: <span class="mono font-bold" id="detRefUuid">-</span> |
+                                FY: <strong id="detFy">-</strong> (AY: <strong id="detAy">-</strong>)
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-subtle);">Total Tax Liability:</div>
+                            <div id="detFinalTax" style="font-size: 2rem; font-weight: 700; color: var(--primary);">₹0.00</div>
+                            <div style="font-size: 0.8125rem; color: var(--text-muted);">Effective Rate: <strong id="detEffectiveRate">0.00%</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="grid-4" style="background-color: var(--bg-subtle); padding: 0.85rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
+                        <div><div class="text-muted" style="font-size:0.75rem">GROSS TOTAL INCOME</div><div class="font-bold" id="detGross">₹0.00</div></div>
+                        <div><div class="text-muted" style="font-size:0.75rem">STANDARD DEDUCTION</div><div class="text-emerald font-bold" id="detStdDed">₹0.00</div></div>
+                        <div><div class="text-muted" style="font-size:0.75rem">CHAPTER VI-A DEDUCTIONS</div><div class="text-emerald font-bold" id="detDeductions">₹0.00</div></div>
+                        <div><div class="text-muted" style="font-size:0.75rem">NET TAXABLE BASE (288A)</div><div class="font-bold text-primary" id="detTaxableBase">₹0.00</div></div>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-bottom: 1.5rem;">
+                    <!-- Progressive Slab Computation Table -->
+                    <div class="card" style="margin-bottom: 0;">
+                        <h4 style="margin-bottom: 0.75rem; font-size: 0.9375rem;">Progressive Slab Tax Computation</h4>
+                        <div class="table-responsive">
+                            <table class="table" style="font-size: 0.8125rem;">
+                                <thead>
+                                    <tr>
+                                        <th>Slab Bracket</th>
+                                        <th class="text-center">Rate</th>
+                                        <th class="text-end">Taxable in Slab</th>
+                                        <th class="text-end">Tax in Slab</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="detSlabsBody">
+                                    <tr><td colspan="4" class="text-center text-muted">Loading slab calculations...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Statutory Components & Levies -->
+                    <div class="card" style="margin-bottom: 0;">
+                        <h4 style="margin-bottom: 0.75rem; font-size: 0.9375rem;">Applicable Components & Levies</h4>
+                        <div class="breakdown-row"><span class="text-muted">Gross Slab Tax:</span><span id="detGrossTax" class="font-bold">₹0.00</span></div>
+                        <div class="breakdown-row"><span class="text-muted">Section 87A Tax Rebate:</span><span id="detRebate87A" class="text-emerald font-bold">₹0.00</span></div>
+                        <div class="breakdown-row"><span class="text-muted">Section 87A Marginal Relief:</span><span id="detRelief87A" class="text-emerald font-bold">₹0.00</span></div>
+                        <div class="breakdown-row"><span class="text-muted">Tax After Rebate:</span><span id="detTaxAfterRebate" class="font-bold">₹0.00</span></div>
+                        <div class="breakdown-row"><span class="text-muted">High-Income Surcharge:</span><span id="detSurcharge" class="font-bold">₹0.00</span></div>
+                        <div class="breakdown-row"><span class="text-muted">Health & Education Cess (4%):</span><span id="detCess" class="font-bold">₹0.00</span></div>
+                        <div class="breakdown-row total-row"><span class="font-bold">Final Net Tax Payable:</span><span id="detNetTotal" class="font-bold text-primary">₹0.00</span></div>
+                    </div>
+                </div>
+
+                <!-- Deductions Itemized Breakdown Table if any -->
+                <div class="card" id="detDeductionsCard" style="margin-bottom: 1.5rem; display:none;">
+                    <h4 style="margin-bottom: 0.75rem; font-size: 0.9375rem;">Chapter VI-A Allowed Deductions Breakdown</h4>
+                    <div class="table-responsive">
+                        <table class="table" style="font-size: 0.8125rem;">
+                            <thead>
+                                <tr>
+                                    <th>Section</th>
+                                    <th>Particulars</th>
+                                    <th class="text-end">Declared Claim</th>
+                                    <th class="text-end">Statutory Cap</th>
+                                    <th class="text-end">Allowed Eligible</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detDeductionsBreakdownBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Deterministic Audit Trail -->
+                <div class="card" style="margin-bottom: 0;">
+                    <h4 style="margin-bottom: 0.75rem; font-size: 0.9375rem;">Deterministic Mathematical Audit Trail</h4>
+                    <ul id="detAuditNotesList" style="padding-left: 1.25rem; color: var(--text-muted); line-height: 1.6; font-size: 0.8125rem;">
+                        <li>Loading audit notes...</li>
+                    </ul>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        let currentCalcId = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = window.api.getCurrentUser();
+            if (user) {
+                document.getElementById('detTaxpayerName').textContent = user.fullName || 'Taxpayer';
+                document.getElementById('detTaxpayerPan').textContent = user.panNumber || 'Not Specified';
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const uuid = urlParams.get('uuid');
+
+            if (!uuid) {
+                window.location.href = '/history.html';
+                return;
+            }
+
+            try {
+                const res = await window.api.get(`/api/tax/calculations/ref/${encodeURIComponent(uuid)}`);
+                if (res && res.data) {
+                    renderCalculationDetails(res.data);
+                }
+            } catch (err) {
+                console.error(err);
+                window.showToast('Calculation record not found or unauthorized', 'danger');
+            }
+        });
+
+        function renderCalculationDetails(d) {
+            currentCalcId = d.calculationId;
+            if (currentCalcId) {
+                document.getElementById('deleteCurrentCalcBtn').style.display = 'inline-flex';
+            }
+
+            document.getElementById('detRegime').textContent = d.selectedRegime;
+            document.getElementById('detHeading').textContent = `${d.selectedRegime} Assessment #${d.calculationId || ''}`;
+            document.getElementById('detRefUuid').textContent = d.calculationReferenceUuid;
+            document.getElementById('detFy').textContent = d.financialYear;
+            document.getElementById('detAy').textContent = d.assessmentYear;
+            document.getElementById('detFinalTax').textContent = window.formatINR(d.finalEstimatedLiability);
+            document.getElementById('detEffectiveRate').textContent = (d.effectiveTaxRate || 0) + '%';
+
+            document.getElementById('detGross').textContent = window.formatINR(d.totalIncome);
+            document.getElementById('detStdDed').textContent = window.formatINR(d.standardDeduction);
+            document.getElementById('detDeductions').textContent = window.formatINR(d.totalDeductions);
+            document.getElementById('detTaxableBase').textContent = window.formatINR(d.taxableIncome);
+
+            document.getElementById('detGrossTax').textContent = window.formatINR(d.taxBeforeApplicableComponents);
+            document.getElementById('detRebate87A').textContent = window.formatINR(d.applicableComponents?.rebate87A || 0);
+            document.getElementById('detRelief87A').textContent = window.formatINR(d.applicableComponents?.marginalRelief87A || 0);
+            document.getElementById('detTaxAfterRebate').textContent = window.formatINR(d.applicableComponents?.taxAfterRebate || 0);
+            document.getElementById('detSurcharge').textContent = window.formatINR(d.applicableComponents?.surchargeAmount || 0);
+            document.getElementById('detCess').textContent = window.formatINR(d.applicableComponents?.healthAndEducationCess || 0);
+            document.getElementById('detNetTotal').textContent = window.formatINR(d.finalEstimatedLiability);
+
+            // Slabs
+            const slabBody = document.getElementById('detSlabsBody');
+            slabBody.innerHTML = '';
+            if (d.slabWiseCalculation && d.slabWiseCalculation.length > 0) {
+                d.slabWiseCalculation.forEach(s => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${s.slabRange}</td>
+                        <td class="text-center font-bold">${s.ratePercentage}%</td>
+                        <td class="text-end">${window.formatINR(s.taxableAmountInSlab)}</td>
+                        <td class="text-end font-bold">${window.formatINR(s.taxInSlab)}</td>
+                    `;
+                    slabBody.appendChild(tr);
+                });
+            } else {
+                slabBody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Income within basic exemption threshold.</td></tr>';
+            }
+
+            // Deductions breakdown
+            if (d.deductionsBreakdown && d.deductionsBreakdown.length > 0) {
+                const dedCard = document.getElementById('detDeductionsCard');
+                const dedBody = document.getElementById('detDeductionsBreakdownBody');
+                dedCard.style.display = 'block';
+                dedBody.innerHTML = '';
+                d.deductionsBreakdown.forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><span class="font-bold">${item.sectionCode}</span></td>
+                        <td>${item.sectionName}</td>
+                        <td class="text-end">${window.formatINR(item.declaredAmount)}</td>
+                        <td class="text-end">${item.statutoryCap ? window.formatINR(item.statutoryCap) : 'Uncapped'}</td>
+                        <td class="text-end font-bold text-emerald">${window.formatINR(item.allowedAmount)}</td>
+                    `;
+                    dedBody.appendChild(tr);
+                });
+            }
+
+            // Audit notes
+            const auditList = document.getElementById('detAuditNotesList');
+            auditList.innerHTML = '';
+            if (d.calculationAuditNotes && d.calculationAuditNotes.length > 0) {
+                d.calculationAuditNotes.forEach(note => {
+                    const li = document.createElement('li');
+                    li.textContent = note;
+                    auditList.appendChild(li);
+                });
+            }
+        }
+
+        async function handleDeleteCurrentCalc() {
+            if (!currentCalcId) return;
+            if (!confirm(`Are you sure you want to delete assessment #${currentCalcId}?`)) return;
+
+            try {
+                await window.api.delete(`/api/tax/calculations/${currentCalcId}`);
+                window.showToast('Assessment deleted successfully', 'info');
+                setTimeout(() => {
+                    window.location.href = '/history.html';
+                }, 800);
+            } catch (err) {
+                window.showToast(err.message || 'Failed to delete assessment', 'danger');
+            }
+        }
+    </script>
+</body>
+</html>

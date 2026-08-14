@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Content - TaxEase Admin Console</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/admin-dashboard.html" class="nav-brand">
+                    <div class="brand-icon" style="background-color: var(--danger);">🛡️</div>
+                    <span>TaxEase Admin</span>
+                </a>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="sidebar-heading">ADMIN CONSOLE</li>
+                <li class="sidebar-item"><a href="/admin-dashboard.html" class="sidebar-link"><span class="icon">📊</span> System Metrics</a></li>
+                <li class="sidebar-item"><a href="/admin-users.html" class="sidebar-link"><span class="icon">👥</span> Taxpayer Accounts</a></li>
+                <li class="sidebar-item"><a href="/admin-tax-rules.html" class="sidebar-link"><span class="icon">⚙️</span> Tax Slabs & Rules</a></li>
+                <li class="sidebar-item"><a href="/admin-financial-years.html" class="sidebar-link"><span class="icon">📅</span> Financial Years</a></li>
+                <li class="sidebar-item"><a href="/admin-content.html" class="sidebar-link active"><span class="icon">📝</span> Guidance Articles</a></li>
+                <li class="sidebar-item"><a href="/admin-activity.html" class="sidebar-link"><span class="icon">📜</span> Security Audit Logs</a></li>
+
+                <li class="sidebar-heading">WORKSPACE</li>
+                <li class="sidebar-item"><a href="/dashboard.html" class="sidebar-link"><span class="icon">🔄</span> Taxpayer Portal</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="user-avatar" style="background-color: var(--danger);">A</div>
+                        <div class="user-info">
+                            <div class="user-name">Administrator</div>
+                            <div class="user-role">System Admin</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="handleLogout()" title="Sign Out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title">Educational Tax Content Management</div>
+            </header>
+
+            <main class="content-body">
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Tax Learning Guides & Knowledgebase</h3>
+                            <div class="card-subtitle">Manage official tax educational articles displayed in the public learning hub</div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Article ID</th>
+                                    <th>Title</th>
+                                    <th>Tax Category</th>
+                                    <th>Status</th>
+                                    <th>Published Date</th>
+                                    <th>Target FY</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="mono font-bold">#101</span></td>
+                                    <td><span class="font-bold">Understanding Section 115BAC (New Regime) in Budget 2024</span></td>
+                                    <td><span class="badge badge-primary">Tax Slabs</span></td>
+                                    <td><span class="badge badge-success">PUBLISHED</span></td>
+                                    <td>2024-07-25</td>
+                                    <td>2024-25</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="mono font-bold">#102</span></td>
+                                    <td><span class="font-bold">How Section 87A Marginal Relief Works Above ₹7,00,000</span></td>
+                                    <td><span class="badge badge-primary">Rebates</span></td>
+                                    <td><span class="badge badge-success">PUBLISHED</span></td>
+                                    <td>2024-08-01</td>
+                                    <td>2024-25</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="mono font-bold">#103</span></td>
+                                    <td><span class="font-bold">Comprehensive Guide to Chapter VI-A Deductions (80C, 80D, 80CCD)</span></td>
+                                    <td><span class="badge badge-primary">Deductions</span></td>
+                                    <td><span class="badge badge-success">PUBLISHED</span></td>
+                                    <td>2024-06-15</td>
+                                    <td>All FY</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="mono font-bold">#104</span></td>
+                                    <td><span class="font-bold">HRA Exemption Formula and Metro vs Non-Metro Rules</span></td>
+                                    <td><span class="badge badge-primary">Exemptions</span></td>
+                                    <td><span class="badge badge-success">PUBLISHED</span></td>
+                                    <td>2024-05-10</td>
+                                    <td>All FY</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

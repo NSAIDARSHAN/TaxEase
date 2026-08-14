@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter VI-A Deductions - TaxEase Direct Tax Portal</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/dashboard.html" class="nav-brand">
+                    <div class="brand-icon">₹</div>
+                    <span>TaxEase</span>
+                </a>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="sidebar-heading">MAIN WORKSPACE</li>
+                <li class="sidebar-item"><a href="/dashboard.html" class="sidebar-link"><span class="icon">📊</span> Overview</a></li>
+                <li class="sidebar-item"><a href="/calculator.html" class="sidebar-link"><span class="icon">🧮</span> Tax Calculator</a></li>
+                <li class="sidebar-item"><a href="/comparison.html" class="sidebar-link"><span class="icon">⚖️</span> Regime Optimizer</a></li>
+
+                <li class="sidebar-heading">MANAGEMENT</li>
+                <li class="sidebar-item"><a href="/income.html" class="sidebar-link"><span class="icon">💼</span> Income Streams</a></li>
+                <li class="sidebar-item"><a href="/deductions.html" class="sidebar-link active"><span class="icon">🛡️</span> Deductions & 80C</a></li>
+                <li class="sidebar-item"><a href="/documents.html" class="sidebar-link"><span class="icon">📁</span> Tax Documents</a></li>
+                <li class="sidebar-item"><a href="/history.html" class="sidebar-link"><span class="icon">📜</span> Saved Assessments</a></li>
+                <li class="sidebar-item"><a href="/reports.html" class="sidebar-link"><span class="icon">📄</span> Tax Statements</a></li>
+
+                <li class="sidebar-heading">TOOLS & AI</li>
+                <li class="sidebar-item"><a href="/ai-assistant.html" class="sidebar-link"><span class="icon">🤖</span> AI Assistant</a></li>
+                <li class="sidebar-item"><a href="/notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications</a></li>
+                <li class="sidebar-item"><a href="/profile.html" class="sidebar-link"><span class="icon">👤</span> Taxpayer Profile</a></li>
+                <li class="sidebar-item"><a href="/settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="user-avatar">U</div>
+                        <div class="user-info">
+                            <div class="user-name">Taxpayer</div>
+                            <div class="user-role">Resident User</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="handleLogout()" title="Sign Out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title">Deduction & Investment Claims</div>
+                <div class="topbar-actions">
+                    <button class="btn btn-primary btn-sm" onclick="openModal('addDeductionModal')">+ Claim Deduction</button>
+                </div>
+            </header>
+
+            <main class="content-body">
+                <div class="grid-3" style="margin-bottom: 1.5rem;">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Declared Claims</span>
+                        <div id="sumDeclaredAmount" class="stat-value">₹0.00</div>
+                        <div class="stat-trend">Raw investments entered</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Eligible Deductions (Allowed)</span>
+                        <div id="sumEligibleAmount" class="stat-value text-emerald">₹0.00</div>
+                        <div class="stat-trend">After statutory ceiling capping</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Disallowed Excess Claims</span>
+                        <div id="sumDisallowedAmount" class="stat-value text-danger">₹0.00</div>
+                        <div class="stat-trend">Exceeds legal limits</div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 1.5rem;">
+                    <div class="card" style="margin-bottom: 0;">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Deduction Claims Ledger</h3>
+                                <div class="card-subtitle">Itemized PPF, ELSS, NPS, Mediclaim, and Home Loan claims</div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <input type="text" id="deductionSearchInput" class="form-control" placeholder="Search claim..." style="width: 150px; font-size: 0.8125rem;">
+                                <select id="deductionFyFilter" class="form-select" style="width: auto; font-size: 0.8125rem;">
+                                    <option value="2024-25" selected>FY 2024-25</option>
+                                    <option value="2023-24">FY 2023-24</option>
+                                    <option value="2025-26">FY 2025-26</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Scheme / Particulars</th>
+                                        <th>Section</th>
+                                        <th>Date</th>
+                                        <th class="text-end">Declared</th>
+                                        <th class="text-end">Eligible</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="deductionsTableBody">
+                                    <tr><td colspan="7" class="text-center text-muted py-4">Loading deductions...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-bottom: 0;">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Statutory Limits Meter</h3>
+                                <div class="card-subtitle">Cap utilization per tax section</div>
+                            </div>
+                        </div>
+                        <div id="statutoryMetersContainer">
+                            <p class="text-muted text-center py-4">Loading statutory limits...</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add Deduction Modal -->
+    <div id="addDeductionModal" class="modal-backdrop">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Record Deduction / Investment Claim</h3>
+                <button type="button" class="close-btn" onclick="closeModal('addDeductionModal')">&times;</button>
+            </div>
+            <form id="addDeductionForm">
+                <div class="modal-body">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="deductionFinancialYear">Financial Year</label>
+                            <select id="deductionFinancialYear" class="form-select" required>
+                                <option value="2024-25" selected>FY 2024-25</option>
+                                <option value="2023-24">FY 2023-24</option>
+                                <option value="2025-26">FY 2025-26</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="deductionCategoryId">Section / Category</label>
+                            <select id="deductionCategoryId" class="form-select" required>
+                                <option value="">Loading categories...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="deductionInvestmentName">Investment / Institution Name</label>
+                        <input type="text" id="deductionInvestmentName" class="form-control" placeholder="e.g. SBI Bluechip ELSS Mutual Fund" required>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="deductionDeclaredAmount">Declared Amount</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input type="number" id="deductionDeclaredAmount" class="form-control font-bold" placeholder="0.00" min="0" step="100" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="deductionDate">Investment Date</label>
+                            <input type="date" id="deductionDate" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="deductionDescription">Folio / Policy / Account No.</label>
+                        <input type="text" id="deductionDescription" class="form-control" placeholder="Reference number">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="deductionNotes">Remarks</label>
+                        <textarea id="deductionNotes" class="form-control" rows="2" placeholder="Filing audit context"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addDeductionModal')">Cancel</button>
+                    <button type="submit" id="saveDeductionBtn" class="btn btn-primary">Save Deduction Claim</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/deductions.js"></script>
+</body>
+</html>

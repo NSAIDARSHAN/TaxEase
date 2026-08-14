@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Architecture & Features - TaxEase</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="/index.html" class="nav-brand">
+                <div class="brand-icon">₹</div>
+                <span>TaxEase</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="/index.html" class="nav-link">Home</a></li>
+                <li><a href="/features.html" class="nav-link active">Architecture</a></li>
+                <li><a href="/comparison.html" class="nav-link">Regime Comparison</a></li>
+                <li><a href="/calculator.html" class="nav-link">Tax Calculator</a></li>
+                <li><a href="/learn.html" class="nav-link">Tax Rules (FY 24-25)</a></li>
+                <li><a href="/about.html" class="nav-link">About Project</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="/login.html" class="btn btn-secondary btn-sm">Sign In</a>
+                <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 2.5rem 1.25rem;">
+        <div style="max-width: 960px; margin: 0 auto;">
+            <div style="margin-bottom: 2rem;">
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                    <span class="badge badge-primary">Technical Specification</span>
+                </div>
+                <h1>System Capabilities & Core Modules</h1>
+                <p>TaxEase integrates six specialized subsystems into a unified, secure direct taxation platform.</p>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 1.5rem;">
+                <div class="card">
+                    <h3 style="margin-bottom: 0.5rem;">1. Deterministic Calculation Engine</h3>
+                    <p style="font-size: 0.875rem;">
+                        Executes a verified 13-step computation pipeline in Java. Evaluates gross income streams, calculates Section 10(13A) HRA exemptions, applies statutory Chapter VI-A caps, computes progressive slab taxes, resolves Section 87A rebates with marginal relief, applies high-income surcharges, and adds 4% Health and Education Cess with Section 288B legal rounding.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 0.5rem;">2. Dual-Regime Optimizer</h3>
+                    <p style="font-size: 0.875rem;">
+                        Eliminates dual-data-entry friction. Taxpayers submit their financial data once; the backend computes liabilities under both New (Section 115BAC) and Old regimes using the exact same underlying service with different database-driven rule sets.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 0.5rem;">3. Progressive Statutory Capping Module</h3>
+                    <p style="font-size: 0.875rem;">
+                        Prevents deduction inflation. Automatically aggregates individual investment entries (e.g. PPF, ELSS, EPF) and caps the eligible deduction at the statutory ceiling (₹1,50,000 for 80C, ₹50,000 for 80CCD(1B), ₹2,00,000 for 24(b)).
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 0.5rem;">4. Database-Driven Tax Rule Configuration</h3>
+                    <p style="font-size: 0.875rem;">
+                        Eliminates hardcoded tax slabs in source code. Financial years, regimes, slab brackets, and statutory ceilings are stored as relational entities, allowing future financial years (e.g. FY 2025-26) to be configured via the admin portal without recompiling Java classes.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 0.5rem;">5. Security & Resource Ownership Guard</h3>
+                    <p style="font-size: 0.875rem;">
+                        Secured with Spring Security 6, stateless JWT authentication, and BCrypt-12 hashing. Includes strict horizontal ownership verification preventing unauthorized access to another user's income or calculation records.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 0.5rem;">6. AI-Assisted Explanation Layer</h3>
+                    <p style="font-size: 0.875rem;">
+                        Provides natural-language tax explanations strictly grounded in the verified numbers computed by the deterministic Java engine, ensuring the AI never invents or hallucinate tax liabilities.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span>&copy; 2026 TaxEase Project Team. Final Year Engineering Capstone.</span>
+                <span>Academic Demonstration</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment History - TaxEase Direct Tax Portal</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/dashboard.html" class="nav-brand">
+                    <div class="brand-icon">₹</div>
+                    <span>TaxEase</span>
+                </a>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="sidebar-heading">MAIN WORKSPACE</li>
+                <li class="sidebar-item"><a href="/dashboard.html" class="sidebar-link"><span class="icon">📊</span> Overview</a></li>
+                <li class="sidebar-item"><a href="/calculator.html" class="sidebar-link"><span class="icon">🧮</span> Tax Calculator</a></li>
+                <li class="sidebar-item"><a href="/comparison.html" class="sidebar-link"><span class="icon">⚖️</span> Regime Optimizer</a></li>
+
+                <li class="sidebar-heading">MANAGEMENT</li>
+                <li class="sidebar-item"><a href="/income.html" class="sidebar-link"><span class="icon">💼</span> Income Streams</a></li>
+                <li class="sidebar-item"><a href="/deductions.html" class="sidebar-link"><span class="icon">🛡️</span> Deductions & 80C</a></li>
+                <li class="sidebar-item"><a href="/documents.html" class="sidebar-link"><span class="icon">📁</span> Tax Documents</a></li>
+                <li class="sidebar-item"><a href="/history.html" class="sidebar-link active"><span class="icon">📜</span> Saved Assessments</a></li>
+                <li class="sidebar-item"><a href="/reports.html" class="sidebar-link"><span class="icon">📄</span> Tax Statements</a></li>
+
+                <li class="sidebar-heading">TOOLS & AI</li>
+                <li class="sidebar-item"><a href="/ai-assistant.html" class="sidebar-link"><span class="icon">🤖</span> AI Assistant</a></li>
+                <li class="sidebar-item"><a href="/notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications</a></li>
+                <li class="sidebar-item"><a href="/profile.html" class="sidebar-link"><span class="icon">👤</span> Taxpayer Profile</a></li>
+                <li class="sidebar-item"><a href="/settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="user-avatar">U</div>
+                        <div class="user-info">
+                            <div class="user-name">Taxpayer</div>
+                            <div class="user-role">Resident User</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="handleLogout()" title="Sign Out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title">Saved Assessments Ledger</div>
+                <div class="topbar-actions">
+                    <a href="/calculator.html" class="btn btn-primary btn-sm">+ New Assessment</a>
+                </div>
+            </header>
+
+            <main class="content-body">
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header" style="flex-wrap: wrap; gap: 0.75rem;">
+                        <div>
+                            <h3 class="card-title">Tax Computation Ledger</h3>
+                            <div class="card-subtitle">Complete ledger of deterministic assessments and scenario simulations</div>
+                        </div>
+
+                        <!-- Search, Filters & Sorting Controls -->
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+                            <input type="text" id="historySearchInput" class="form-control" placeholder="Search ID or notes..." style="width: 160px; font-size: 0.8125rem;">
+                            
+                            <select id="historyFyFilter" class="form-select" style="width: auto; font-size: 0.8125rem;">
+                                <option value="">All Financial Years</option>
+                                <option value="2024-25">FY 2024-25</option>
+                                <option value="2023-24">FY 2023-24</option>
+                                <option value="2025-26">FY 2025-26</option>
+                            </select>
+
+                            <select id="historyRegimeFilter" class="form-select" style="width: auto; font-size: 0.8125rem;">
+                                <option value="">All Regimes</option>
+                                <option value="NEW_REGIME">New Regime (115BAC)</option>
+                                <option value="OLD_REGIME">Old Regime</option>
+                            </select>
+
+                            <select id="historySortSelect" class="form-select" style="width: auto; font-size: 0.8125rem;">
+                                <option value="DATE_DESC" selected>Date: Newest First</option>
+                                <option value="DATE_ASC">Date: Oldest First</option>
+                                <option value="TAX_DESC">Tax: Highest First</option>
+                                <option value="TAX_ASC">Tax: Lowest First</option>
+                                <option value="INCOME_DESC">Income: Highest First</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>FY / AY</th>
+                                    <th>Regime</th>
+                                    <th class="text-end">Gross Total</th>
+                                    <th class="text-end">Taxable Base</th>
+                                    <th class="text-end">Net Tax Payable</th>
+                                    <th class="text-center">Effective Rate</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <tr><td colspan="9" class="text-center text-muted py-4">Loading assessment history...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination Footer -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border-top: 1px solid var(--border-light); font-size: 0.8125rem;">
+                        <span id="historyRecordCount" class="text-muted">Showing 0 of 0 records</span>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <button id="prevPageBtn" class="btn btn-sm btn-secondary" disabled>← Previous</button>
+                            <span id="pageNumberSpan" class="font-bold">Page 1</span>
+                            <button id="nextPageBtn" class="btn btn-sm btn-secondary" disabled>Next →</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        let allCalculations = [];
+        let filteredCalculations = [];
+        let currentPage = 1;
+        const pageSize = 8;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchHistory();
+
+            document.getElementById('historySearchInput').addEventListener('input', applyFilters);
+            document.getElementById('historyFyFilter').addEventListener('change', applyFilters);
+            document.getElementById('historyRegimeFilter').addEventListener('change', applyFilters);
+            document.getElementById('historySortSelect').addEventListener('change', applyFilters);
+
+            document.getElementById('prevPageBtn').addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderPaginatedTable();
+                }
+            });
+
+            document.getElementById('nextPageBtn').addEventListener('click', () => {
+                const totalPages = Math.ceil(filteredCalculations.length / pageSize) || 1;
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderPaginatedTable();
+                }
+            });
+        });
+
+        async function fetchHistory() {
+            try {
+                const res = await window.api.get('/api/tax/history');
+                if (res && res.data) {
+                    allCalculations = res.data;
+                    applyFilters();
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById('historyTableBody').innerHTML = `
+                    <tr><td colspan="9" class="text-center text-danger py-4">Failed to load history: ${err.message}</td></tr>
+                `;
+            }
+        }
+
+        function applyFilters() {
+            const query = document.getElementById('historySearchInput').value.toLowerCase().trim();
+            const fy = document.getElementById('historyFyFilter').value;
+            const regime = document.getElementById('historyRegimeFilter').value;
+            const sort = document.getElementById('historySortSelect').value;
+
+            filteredCalculations = allCalculations.filter(item => {
+                const matchQuery = !query || 
+                    String(item.calculationId).includes(query) || 
+                    (item.notes && item.notes.toLowerCase().includes(query)) ||
+                    (item.uuid && item.uuid.toLowerCase().includes(query));
+                const matchFy = !fy || item.financialYear === fy;
+                const matchRegime = !regime || item.regime === regime;
+                return matchQuery && matchFy && matchRegime;
+            });
+
+            // Apply Sorting
+            filteredCalculations.sort((a, b) => {
+                if (sort === 'DATE_DESC') return new Date(b.createdAt) - new Date(a.createdAt);
+                if (sort === 'DATE_ASC') return new Date(a.createdAt) - new Date(b.createdAt);
+                if (sort === 'TAX_DESC') return Number(b.totalTaxPayable) - Number(a.totalTaxPayable);
+                if (sort === 'TAX_ASC') return Number(a.totalTaxPayable) - Number(b.totalTaxPayable);
+                if (sort === 'INCOME_DESC') return Number(b.grossIncome) - Number(a.grossIncome);
+                return 0;
+            });
+
+            currentPage = 1;
+            renderPaginatedTable();
+        }
+
+        function renderPaginatedTable() {
+            const tbody = document.getElementById('historyTableBody');
+            const total = filteredCalculations.length;
+            const totalPages = Math.ceil(total / pageSize) || 1;
+            const startIdx = (currentPage - 1) * pageSize;
+            const pageItems = filteredCalculations.slice(startIdx, startIdx + pageSize);
+
+            document.getElementById('historyRecordCount').textContent = `Showing ${pageItems.length > 0 ? startIdx + 1 : 0}-${Math.min(startIdx + pageSize, total)} of ${total} assessments`;
+            document.getElementById('pageNumberSpan').textContent = `Page ${currentPage} of ${totalPages}`;
+            document.getElementById('prevPageBtn').disabled = (currentPage <= 1);
+            document.getElementById('nextPageBtn').disabled = (currentPage >= totalPages);
+
+            tbody.innerHTML = '';
+            if (pageItems.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" class="text-center text-muted py-4">No assessments match the selected criteria.</td></tr>';
+                return;
+            }
+
+            pageItems.forEach(item => {
+                const tr = document.createElement('tr');
+                const calcDate = new Date(item.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+                tr.innerHTML = `
+                    <td><span class="mono font-bold" style="font-size:0.8125rem">#${item.calculationId}</span></td>
+                    <td><span class="font-bold">${item.financialYear}</span></td>
+                    <td><span class="badge ${item.regime === 'NEW_REGIME' ? 'badge-primary' : 'badge-secondary'}">${item.regime}</span></td>
+                    <td class="text-end">${window.formatINR(item.grossIncome)}</td>
+                    <td class="text-end">${window.formatINR(item.taxableIncome)}</td>
+                    <td class="text-end font-bold text-primary">${window.formatINR(item.totalTaxPayable)}</td>
+                    <td class="text-center">${item.effectiveTaxRate}%</td>
+                    <td style="font-size:0.8125rem; color:var(--text-subtle);">${calcDate}</td>
+                    <td>
+                        <div style="display:flex; gap:0.35rem;">
+                            <a href="/calculation-details.html?uuid=${item.uuid}" class="btn btn-sm btn-outline">Details →</a>
+                            <button class="btn btn-sm btn-secondary" onclick="deleteAssessment(${item.calculationId})" title="Delete Record">🗑️</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        window.deleteAssessment = async function(id) {
+            if (!confirm(`Are you sure you want to delete assessment #${id}? This action cannot be undone.`)) return;
+
+            try {
+                await window.api.delete(`/api/tax/calculations/${id}`);
+                window.showToast(`Assessment #${id} deleted`, 'info');
+                allCalculations = allCalculations.filter(c => c.calculationId !== id);
+                applyFilters();
+            } catch (err) {
+                window.showToast(err.message || 'Failed to delete calculation', 'danger');
+            }
+        };
+    </script>
+</body>
+</html>

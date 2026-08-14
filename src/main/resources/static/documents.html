@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Documents - TaxEase Direct Tax Portal</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/dashboard.html" class="nav-brand">
+                    <div class="brand-icon">₹</div>
+                    <span>TaxEase</span>
+                </a>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="sidebar-heading">MAIN WORKSPACE</li>
+                <li class="sidebar-item"><a href="/dashboard.html" class="sidebar-link"><span class="icon">📊</span> Overview</a></li>
+                <li class="sidebar-item"><a href="/calculator.html" class="sidebar-link"><span class="icon">🧮</span> Tax Calculator</a></li>
+                <li class="sidebar-item"><a href="/comparison.html" class="sidebar-link"><span class="icon">⚖️</span> Regime Optimizer</a></li>
+
+                <li class="sidebar-heading">MANAGEMENT</li>
+                <li class="sidebar-item"><a href="/income.html" class="sidebar-link"><span class="icon">💼</span> Income Streams</a></li>
+                <li class="sidebar-item"><a href="/deductions.html" class="sidebar-link"><span class="icon">🛡️</span> Deductions & 80C</a></li>
+                <li class="sidebar-item"><a href="/documents.html" class="sidebar-link active"><span class="icon">📁</span> Tax Documents</a></li>
+                <li class="sidebar-item"><a href="/history.html" class="sidebar-link"><span class="icon">📜</span> Saved Assessments</a></li>
+                <li class="sidebar-item"><a href="/reports.html" class="sidebar-link"><span class="icon">📄</span> Tax Statements</a></li>
+
+                <li class="sidebar-heading">TOOLS & AI</li>
+                <li class="sidebar-item"><a href="/ai-assistant.html" class="sidebar-link"><span class="icon">🤖</span> AI Assistant</a></li>
+                <li class="sidebar-item"><a href="/notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications</a></li>
+                <li class="sidebar-item"><a href="/profile.html" class="sidebar-link"><span class="icon">👤</span> Taxpayer Profile</a></li>
+                <li class="sidebar-item"><a href="/settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="user-avatar">U</div>
+                        <div class="user-info">
+                            <div class="user-name">Taxpayer</div>
+                            <div class="user-role">Resident User</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="handleLogout()" title="Sign Out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title">Tax Proofs & Document Vault</div>
+                <div class="topbar-actions">
+                    <button class="btn btn-primary btn-sm" onclick="openModal('uploadDocModal')">+ Upload Document</button>
+                </div>
+            </header>
+
+            <main class="content-body">
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Stored Tax Proofs & Attachments</h3>
+                            <div class="card-subtitle">Form 16, rent receipts, insurance certificates, and donation receipts with AI extraction</div>
+                        </div>
+                        <select id="docFyFilter" class="form-select" style="width: auto; font-size: 0.8125rem;">
+                            <option value="">All Financial Years</option>
+                            <option value="2024-25" selected>FY 2024-25</option>
+                            <option value="2023-24">FY 2023-24</option>
+                            <option value="2025-26">FY 2025-26</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Document File</th>
+                                    <th>Category</th>
+                                    <th>FY</th>
+                                    <th>File Size</th>
+                                    <th>Status</th>
+                                    <th>Uploaded</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="documentsTableBody">
+                                <tr><td colspan="7" class="text-center text-muted py-4">Loading documents...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Upload Document Modal -->
+    <div id="uploadDocModal" class="modal-backdrop">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Upload Tax Document</h3>
+                <button type="button" class="close-btn" onclick="closeModal('uploadDocModal')">&times;</button>
+            </div>
+            <form id="uploadDocForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="docCategory">Document Category</label>
+                        <select id="docCategory" class="form-select" required>
+                            <option value="FORM_16">Form 16 / Salary Certificate</option>
+                            <option value="SECTION_80C_PROOF">Section 80C Proof (PPF / ELSS / LIC)</option>
+                            <option value="SECTION_80D_PROOF">Section 80D Mediclaim Policy</option>
+                            <option value="RENT_RECEIPT">Rent Receipts / HRA Agreement</option>
+                            <option value="HOME_LOAN_INTEREST_CERTIFICATE">Home Loan Interest Certificate (24b)</option>
+                            <option value="OTHER">Other Proof / Statement</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="docFinancialYear">Financial Year</label>
+                        <select id="docFinancialYear" class="form-select" required>
+                            <option value="2024-25" selected>FY 2024-25</option>
+                            <option value="2023-24">FY 2023-24</option>
+                            <option value="2025-26">FY 2025-26</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="docFileInput">Select File (PDF, JPG, PNG - Max 10MB)</label>
+                        <input type="file" id="docFileInput" class="form-control" required accept=".pdf,.jpg,.jpeg,.png">
+                        <div id="docFileError" class="text-danger" style="display: none; font-size: 0.75rem; margin-top: 0.35rem;"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('uploadDocModal')">Cancel</button>
+                    <button type="submit" id="saveDocBtn" class="btn btn-primary">Upload Document</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- AI Extraction Confirmation Screen Modal -->
+    <div id="extractionConfirmModal" class="modal-backdrop">
+        <div class="modal-content" style="max-width: 580px;">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title">AI Document Extraction Review</h3>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">Please verify extracted candidate information before importing to ledger</div>
+                </div>
+                <button type="button" class="close-btn" onclick="closeModal('extractionConfirmModal')">&times;</button>
+            </div>
+
+            <!-- View Mode -->
+            <div id="extractionViewMode" class="modal-body">
+                <div class="card" style="margin-bottom: 1rem; background-color: var(--bg-subtle); padding: 1rem;">
+                    <h4 style="margin: 0 0 0.5rem 0; font-size: 0.9375rem; color: var(--primary);">## Detected Information</h4>
+                    <div class="grid-2" style="font-size: 0.8125rem; gap: 0.65rem;">
+                        <div><span class="text-muted">Document Type:</span><br><strong id="extDocType">-</strong></div>
+                        <div><span class="text-muted">Record Classification:</span><br><span class="badge badge-primary" id="extRecordType">-</span></div>
+                        <div><span class="text-muted">Category:</span><br><strong id="extCategory">-</strong></div>
+                        <div><span class="text-muted">Detected Amount:</span><br><span class="font-bold text-primary" style="font-size: 1.125rem;" id="extAmount">₹0.00</span></div>
+                        <div><span class="text-muted">Financial Year:</span><br><strong id="extFy">-</strong></div>
+                        <div><span class="text-muted">Employer / Issuer:</span><br><strong id="extIssuer">-</strong></div>
+                    </div>
+                    <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-subtle);">
+                        Confidence: <span class="badge badge-success" id="extConfidence">90% Confidence</span> | File: <span class="font-bold" id="extDocName">-</span>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning" style="margin-bottom: 0; font-size: 0.75rem; line-height: 1.5;">
+                    <div>
+                        <strong>⚠️ Notice on AI Extraction:</strong><br>
+                        AI extraction may contain errors or misidentified figures. Extraction will <strong>never automatically modify tax calculations</strong> until you review and confirm.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Mode -->
+            <div id="extractionEditMode" class="modal-body" style="display: none;">
+                <form id="editExtractionForm" onsubmit="saveEditedExtraction(event)">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="editExtRecordType">Record Type</label>
+                            <select id="editExtRecordType" class="form-select" required>
+                                <option value="INCOME">Income Stream</option>
+                                <option value="DEDUCTION">Deduction / Investment</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="editExtCategory">Category</label>
+                            <input type="text" id="editExtCategory" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="editExtAmount">Amount (₹)</label>
+                            <input type="number" id="editExtAmount" class="form-control font-bold" min="0" step="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="editExtFy">Financial Year</label>
+                            <select id="editExtFy" class="form-select" required>
+                                <option value="2024-25">FY 2024-25</option>
+                                <option value="2023-24">FY 2023-24</option>
+                                <option value="2025-26">FY 2025-26</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="editExtIssuer">Source / Employer / Issuer</label>
+                        <input type="text" id="editExtIssuer" class="form-control">
+                    </div>
+                </form>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer" style="justify-content: space-between;">
+                <button type="button" class="btn btn-secondary" onclick="rejectExtraction()">[Reject & Discard]</button>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button type="button" class="btn btn-outline" id="editToggleBtn" onclick="switchToEditExtraction()">[Edit Values]</button>
+                    <button type="button" class="btn btn-primary" onclick="acceptExtraction()">[Accept & Add to Ledger]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Metadata Inspection Modal -->
+    <div id="viewDocMetaModal" class="modal-backdrop">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Document Details & Metadata</h3>
+                <button type="button" class="close-btn" onclick="closeModal('viewDocMetaModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="grid-2" style="font-size: 0.8125rem;">
+                    <div><span class="text-muted">File Name:</span><br><strong id="metaFileName">-</strong></div>
+                    <div><span class="text-muted">Category:</span><br><span class="badge badge-primary" id="metaCategory">-</span></div>
+                    <div><span class="text-muted">Financial Year:</span><br><strong id="metaFy">-</strong></div>
+                    <div><span class="text-muted">File Size:</span><br><strong id="metaSize">-</strong></div>
+                    <div><span class="text-muted">MIME Type:</span><br><span class="mono" id="metaType">-</span></div>
+                    <div><span class="text-muted">Verification:</span><br><span class="badge badge-success" id="metaStatus">-</span></div>
+                </div>
+                <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border-light); font-size: 0.75rem;">
+                    <span class="text-muted">Vault UUID:</span><br>
+                    <span class="mono font-bold" id="metaUuid">-</span><br>
+                    <span class="text-muted">Uploaded:</span> <strong id="metaDate">-</strong>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('viewDocMetaModal')">Close</button>
+                <button type="button" id="metaDownloadBtn" class="btn btn-primary">Download File</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/documents.js"></script>
+</body>
+</html>

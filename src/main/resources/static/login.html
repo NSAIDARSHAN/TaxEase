@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - TaxEase Direct Tax Portal</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body style="background-color: var(--bg-page); display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 1.5rem 1rem;">
+
+    <div style="width: 100%; max-width: 420px;">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <a href="/index.html" class="nav-brand" style="justify-content: center; margin-bottom: 0.5rem;">
+                <div class="brand-icon">₹</div>
+                <span>TaxEase</span>
+            </a>
+            <h2>Taxpayer Portal Sign In</h2>
+            <p style="font-size: 0.875rem;">Access your income records, deduction claims, and saved assessments</p>
+        </div>
+
+        <div class="card" style="box-shadow: var(--shadow-card);">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="name@example.com" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                        <label class="form-label" for="password" style="margin-bottom: 0;">Password</label>
+                    </div>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top: 0.5rem;">Sign In</button>
+            </form>
+
+            <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-light); text-align: center;">
+                <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-subtle); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.04em;">Evaluation / Viva Demo Credentials</div>
+                <div style="display: flex; gap: 0.5rem; justify-content: center;">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemoUser()">Taxpayer Account</button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemoAdmin()">Admin Account</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 1.25rem; font-size: 0.875rem;">
+            <span class="text-muted">Need to create an account?</span>
+            <a href="/register.html" class="font-bold">Register Taxpayer</a>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>

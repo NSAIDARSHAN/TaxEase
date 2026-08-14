@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications & Deadlines - TaxEase Direct Tax Portal</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/dashboard.html" class="nav-brand">
+                    <div class="brand-icon">₹</div>
+                    <span>TaxEase</span>
+                </a>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="sidebar-heading">MAIN WORKSPACE</li>
+                <li class="sidebar-item"><a href="/dashboard.html" class="sidebar-link"><span class="icon">📊</span> Overview</a></li>
+                <li class="sidebar-item"><a href="/calculator.html" class="sidebar-link"><span class="icon">🧮</span> Tax Calculator</a></li>
+                <li class="sidebar-item"><a href="/comparison.html" class="sidebar-link"><span class="icon">⚖️</span> Regime Optimizer</a></li>
+
+                <li class="sidebar-heading">MANAGEMENT</li>
+                <li class="sidebar-item"><a href="/income.html" class="sidebar-link"><span class="icon">💼</span> Income Streams</a></li>
+                <li class="sidebar-item"><a href="/deductions.html" class="sidebar-link"><span class="icon">🛡️</span> Deductions & 80C</a></li>
+                <li class="sidebar-item"><a href="/documents.html" class="sidebar-link"><span class="icon">📁</span> Tax Documents</a></li>
+                <li class="sidebar-item"><a href="/history.html" class="sidebar-link"><span class="icon">📜</span> Saved Assessments</a></li>
+                <li class="sidebar-item"><a href="/reports.html" class="sidebar-link"><span class="icon">📄</span> Tax Statements</a></li>
+
+                <li class="sidebar-heading">TOOLS & AI</li>
+                <li class="sidebar-item"><a href="/ai-assistant.html" class="sidebar-link"><span class="icon">🤖</span> AI Assistant</a></li>
+                <li class="sidebar-item"><a href="/notifications.html" class="sidebar-link active"><span class="icon">🔔</span> Notifications</a></li>
+                <li class="sidebar-item"><a href="/profile.html" class="sidebar-link"><span class="icon">👤</span> Taxpayer Profile</a></li>
+                <li class="sidebar-item"><a href="/settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="user-avatar">U</div>
+                        <div class="user-info">
+                            <div class="user-name">Taxpayer</div>
+                            <div class="user-role">Resident User</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="handleLogout()" title="Sign Out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title">Filing Deadlines & Statutory Alerts</div>
+            </header>
+
+            <main class="content-body" style="max-width: 800px;">
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Statutory Alerts & Notifications</h3>
+                            <div class="card-subtitle">Advance tax due dates, ITR filing deadlines, and rule revisions</div>
+                        </div>
+                    </div>
+
+                    <div id="notificationsList" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <p class="text-center text-muted py-4">Loading notifications...</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taxpayer Profile - TaxEase Direct Tax Portal</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/dashboard.html" class="nav-brand">
+                    <div class="brand-icon">₹</div>
+                    <span>TaxEase</span>
+                </a>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="sidebar-heading">MAIN WORKSPACE</li>
+                <li class="sidebar-item"><a href="/dashboard.html" class="sidebar-link"><span class="icon">📊</span> Overview</a></li>
+                <li class="sidebar-item"><a href="/calculator.html" class="sidebar-link"><span class="icon">🧮</span> Tax Calculator</a></li>
+                <li class="sidebar-item"><a href="/comparison.html" class="sidebar-link"><span class="icon">⚖️</span> Regime Optimizer</a></li>
+
+                <li class="sidebar-heading">MANAGEMENT</li>
+                <li class="sidebar-item"><a href="/income.html" class="sidebar-link"><span class="icon">💼</span> Income Streams</a></li>
+                <li class="sidebar-item"><a href="/deductions.html" class="sidebar-link"><span class="icon">🛡️</span> Deductions & 80C</a></li>
+                <li class="sidebar-item"><a href="/documents.html" class="sidebar-link"><span class="icon">📁</span> Tax Documents</a></li>
+                <li class="sidebar-item"><a href="/history.html" class="sidebar-link"><span class="icon">📜</span> Saved Assessments</a></li>
+                <li class="sidebar-item"><a href="/reports.html" class="sidebar-link"><span class="icon">📄</span> Tax Statements</a></li>
+
+                <li class="sidebar-heading">TOOLS & AI</li>
+                <li class="sidebar-item"><a href="/ai-assistant.html" class="sidebar-link"><span class="icon">🤖</span> AI Assistant</a></li>
+                <li class="sidebar-item"><a href="/notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications</a></li>
+                <li class="sidebar-item"><a href="/profile.html" class="sidebar-link active"><span class="icon">👤</span> Taxpayer Profile</a></li>
+                <li class="sidebar-item"><a href="/settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="user-avatar">U</div>
+                        <div class="user-info">
+                            <div class="user-name">Taxpayer</div>
+                            <div class="user-role">Resident User</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="handleLogout()" title="Sign Out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title">Taxpayer Profile Details</div>
+            </header>
+
+            <main class="content-body" style="max-width: 780px;">
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Personal & Tax Identity</h3>
+                            <div class="card-subtitle">Information used for statutory calculations and exemptions</div>
+                        </div>
+                    </div>
+
+                    <form id="profileForm">
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="profFullName">Full Name</label>
+                                <input type="text" id="profFullName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="profEmail">Email Address</label>
+                                <input type="email" id="profEmail" class="form-control" disabled style="background-color: var(--bg-subtle);">
+                            </div>
+                        </div>
+
+                        <div class="grid-3">
+                            <div class="form-group">
+                                <label class="form-label" for="profPan">Permanent Account Number (PAN)</label>
+                                <input type="text" id="profPan" class="form-control" maxlength="10" placeholder="ABCDE1234F">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="profEmployment">Employment Type</label>
+                                <select id="profEmployment" class="form-select">
+                                    <option value="SALARIED">Salaried Individual</option>
+                                    <option value="BUSINESS">Business Owner</option>
+                                    <option value="FREELANCER">Freelancer</option>
+                                    <option value="PENSIONER">Senior Pensioner</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="profAgeCat">Age Category</label>
+                                <select id="profAgeCat" class="form-select">
+                                    <option value="GENERAL">&lt; 60 Years (General)</option>
+                                    <option value="SENIOR">60 - 80 Years (Senior)</option>
+                                    <option value="SUPER_SENIOR">&gt; 80 Years (Super Senior)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem;">
+                            <input type="checkbox" id="profIsMetro" style="width: 16px; height: 16px; cursor: pointer;">
+                            <label for="profIsMetro" style="font-size: 0.8125rem; color: var(--text-muted); cursor: pointer; margin-bottom: 0;">
+                                Resident in Metro City (Delhi, Mumbai, Kolkata, Chennai) for 50% basic HRA rule
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="margin-top: 0.75rem;">Save Profile Changes</button>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const res = await window.api.get('/api/v1/users/me');
+                if (res && res.data) {
+                    const u = res.data;
+                    document.getElementById('profFullName').value = u.fullName || '';
+                    document.getElementById('profEmail').value = u.email || '';
+                    document.getElementById('profPan').value = u.panNumber || '';
+                    if (u.profile) {
+                        document.getElementById('profEmployment').value = u.profile.employmentType || 'SALARIED';
+                        document.getElementById('profAgeCat').value = u.profile.ageCategory || 'GENERAL';
+                        document.getElementById('profIsMetro').checked = u.profile.metroCity || false;
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+            }
+
+            document.getElementById('profileForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                try {
+                    await window.api.put('/api/v1/users/me', {
+                        fullName: document.getElementById('profFullName').value.trim(),
+                        panNumber: document.getElementById('profPan').value.trim() || null,
+                        employmentType: document.getElementById('profEmployment').value,
+                        isMetroCity: document.getElementById('profIsMetro').checked
+                    });
+                    window.showToast('Profile updated successfully', 'success');
+                } catch (err) {
+                    window.showToast(err.message || 'Failed to update profile', 'danger');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

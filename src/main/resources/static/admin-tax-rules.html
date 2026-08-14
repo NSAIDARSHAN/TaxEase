@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Slabs & Rules - TaxEase Admin Console</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/admin-dashboard.html" class="nav-brand">
+                    <div class="brand-icon" style="background-color: var(--danger);">🛡️</div>
+                    <span>TaxEase Admin</span>
+                </a>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="sidebar-heading">ADMIN CONSOLE</li>
+                <li class="sidebar-item"><a href="/admin-dashboard.html" class="sidebar-link"><span class="icon">📊</span> System Metrics</a></li>
+                <li class="sidebar-item"><a href="/admin-users.html" class="sidebar-link"><span class="icon">👥</span> Taxpayer Accounts</a></li>
+                <li class="sidebar-item"><a href="/admin-tax-rules.html" class="sidebar-link active"><span class="icon">⚙️</span> Tax Slabs & Rules</a></li>
+                <li class="sidebar-item"><a href="/admin-financial-years.html" class="sidebar-link"><span class="icon">📅</span> Financial Years</a></li>
+                <li class="sidebar-item"><a href="/admin-content.html" class="sidebar-link"><span class="icon">📝</span> Guidance Articles</a></li>
+                <li class="sidebar-item"><a href="/admin-activity.html" class="sidebar-link"><span class="icon">📜</span> Security Audit Logs</a></li>
+
+                <li class="sidebar-heading">WORKSPACE</li>
+                <li class="sidebar-item"><a href="/dashboard.html" class="sidebar-link"><span class="icon">🔄</span> Taxpayer Portal</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="user-avatar" style="background-color: var(--danger);">A</div>
+                        <div class="user-info">
+                            <div class="user-name">Administrator</div>
+                            <div class="user-role">System Admin</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="handleLogout()" title="Sign Out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title">Tax Slabs & Rule Engine Configuration</div>
+            </header>
+
+            <main class="content-body">
+                <!-- Tax Slabs Card -->
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <div class="card-header" style="flex-wrap: wrap; gap: 0.75rem;">
+                        <div>
+                            <h3 class="card-title">1. Configured Tax Slabs (Progressive Brackets)</h3>
+                            <div class="card-subtitle">Dynamic progressive slab brackets evaluated by the deterministic Java engine</div>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <select id="adminFyFilter" class="form-select" style="width: auto; font-size: 0.8125rem;" onchange="loadTaxSlabs()">
+                                <option value="2024-25" selected>FY 2024-25 (Budget 2024)</option>
+                                <option value="2023-24">FY 2023-24</option>
+                                <option value="2025-26">FY 2025-26</option>
+                            </select>
+                            <select id="adminRegimeFilter" class="form-select" style="width: auto; font-size: 0.8125rem;" onchange="loadTaxSlabs()">
+                                <option value="NEW_REGIME" selected>New Regime (115BAC)</option>
+                                <option value="OLD_REGIME">Old Regime</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Slab ID</th>
+                                    <th>FY</th>
+                                    <th>Regime</th>
+                                    <th class="text-end">From Amount</th>
+                                    <th class="text-end">To Amount</th>
+                                    <th class="text-center">Rate (%)</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminSlabsTableBody">
+                                <tr><td colspan="7" class="text-center text-muted py-4">Loading slabs...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Deduction Rules Card -->
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">2. Statutory Deduction Rules & Chapter VI-A Ceilings</h3>
+                            <div class="card-subtitle">Enforced ceilings for Section 80C, 80D, 80CCD(1B), and 24(b)</div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Section</th>
+                                    <th>Description</th>
+                                    <th>Applicable Regime</th>
+                                    <th class="text-end">Statutory Max Cap</th>
+                                    <th>Senior Citizen Rule</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="font-bold">Section 80C</span></td>
+                                    <td>PPF, EPF, ELSS Mutual Funds, Life Insurance</td>
+                                    <td><span class="badge badge-secondary">OLD_REGIME</span></td>
+                                    <td class="text-end font-bold text-emerald">₹1,50,000.00</td>
+                                    <td>Standard Cap</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="font-bold">Section 80CCD(1B)</span></td>
+                                    <td>National Pension Scheme (NPS) Voluntary</td>
+                                    <td><span class="badge badge-secondary">OLD_REGIME</span></td>
+                                    <td class="text-end font-bold text-emerald">₹50,000.00</td>
+                                    <td>Over and above 80C</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="font-bold">Section 80D</span></td>
+                                    <td>Mediclaim Health Insurance</td>
+                                    <td><span class="badge badge-secondary">OLD_REGIME</span></td>
+                                    <td class="text-end font-bold text-emerald">₹25,000 / ₹50,000</td>
+                                    <td>₹50,000 for Seniors</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="font-bold">Section 24(b)</span></td>
+                                    <td>Home Loan Interest (Self Occupied)</td>
+                                    <td><span class="badge badge-secondary">OLD_REGIME</span></td>
+                                    <td class="text-end font-bold text-emerald">₹2,00,000.00</td>
+                                    <td>Max Loss from House Property</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

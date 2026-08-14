@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income Streams - TaxEase Direct Tax Portal</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/dashboard.html" class="nav-brand">
+                    <div class="brand-icon">₹</div>
+                    <span>TaxEase</span>
+                </a>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="sidebar-heading">MAIN WORKSPACE</li>
+                <li class="sidebar-item"><a href="/dashboard.html" class="sidebar-link"><span class="icon">📊</span> Overview</a></li>
+                <li class="sidebar-item"><a href="/calculator.html" class="sidebar-link"><span class="icon">🧮</span> Tax Calculator</a></li>
+                <li class="sidebar-item"><a href="/comparison.html" class="sidebar-link"><span class="icon">⚖️</span> Regime Optimizer</a></li>
+
+                <li class="sidebar-heading">MANAGEMENT</li>
+                <li class="sidebar-item"><a href="/income.html" class="sidebar-link active"><span class="icon">💼</span> Income Streams</a></li>
+                <li class="sidebar-item"><a href="/deductions.html" class="sidebar-link"><span class="icon">🛡️</span> Deductions & 80C</a></li>
+                <li class="sidebar-item"><a href="/documents.html" class="sidebar-link"><span class="icon">📁</span> Tax Documents</a></li>
+                <li class="sidebar-item"><a href="/history.html" class="sidebar-link"><span class="icon">📜</span> Saved Assessments</a></li>
+                <li class="sidebar-item"><a href="/reports.html" class="sidebar-link"><span class="icon">📄</span> Tax Statements</a></li>
+
+                <li class="sidebar-heading">TOOLS & AI</li>
+                <li class="sidebar-item"><a href="/ai-assistant.html" class="sidebar-link"><span class="icon">🤖</span> AI Assistant</a></li>
+                <li class="sidebar-item"><a href="/notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications</a></li>
+                <li class="sidebar-item"><a href="/profile.html" class="sidebar-link"><span class="icon">👤</span> Taxpayer Profile</a></li>
+                <li class="sidebar-item"><a href="/settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="user-avatar">U</div>
+                        <div class="user-info">
+                            <div class="user-name">Taxpayer</div>
+                            <div class="user-role">Resident User</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="handleLogout()" title="Sign Out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title">Income Stream Management</div>
+                <div class="topbar-actions">
+                    <button class="btn btn-primary btn-sm" onclick="openModal('addIncomeModal')">+ Record Income</button>
+                </div>
+            </header>
+
+            <main class="content-body">
+                <div class="grid-4" style="margin-bottom: 1.5rem;">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Gross Income</span>
+                        <div id="sumGrossIncome" class="stat-value">₹0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Exempt Amount</span>
+                        <div id="sumExemptIncome" class="stat-value text-emerald">₹0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Taxable Base</span>
+                        <div id="sumTaxableIncome" class="stat-value">₹0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Recorded Entries</span>
+                        <div id="sumTotalEntries" class="stat-value">0</div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 1.5rem;">
+                    <div class="card" style="margin-bottom: 0;">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Income Ledger</h3>
+                                <div class="card-subtitle">Itemized salary, business, and interest records</div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <input type="text" id="incomeSearchInput" class="form-control" placeholder="Search source..." style="width: 150px; font-size: 0.8125rem;">
+                                <select id="incomeFyFilter" class="form-select" style="width: auto; font-size: 0.8125rem;">
+                                    <option value="2024-25" selected>FY 2024-25</option>
+                                    <option value="2023-24">FY 2023-24</option>
+                                    <option value="2025-26">FY 2025-26</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Source / Employer</th>
+                                        <th>Category</th>
+                                        <th>Date</th>
+                                        <th class="text-end">Gross</th>
+                                        <th class="text-end">Exempt</th>
+                                        <th class="text-end">Taxable</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="incomeTableBody">
+                                    <tr><td colspan="7" class="text-center text-muted py-4">Loading incomes...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-bottom: 0;">
+                        <div class="card-header">
+                            <h3 class="card-title">Income Distribution By Head</h3>
+                        </div>
+                        <div style="height: 220px; position: relative;">
+                            <canvas id="incomeCategoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add Income Modal -->
+    <div id="addIncomeModal" class="modal-backdrop">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Record Income Entry</h3>
+                <button type="button" class="close-btn" onclick="closeModal('addIncomeModal')">&times;</button>
+            </div>
+            <form id="addIncomeForm">
+                <div class="modal-body">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="incomeFinancialYear">Financial Year</label>
+                            <select id="incomeFinancialYear" class="form-select" required>
+                                <option value="2024-25" selected>FY 2024-25</option>
+                                <option value="2023-24">FY 2023-24</option>
+                                <option value="2025-26">FY 2025-26</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="incomeCategoryId">Income Head</label>
+                            <select id="incomeCategoryId" class="form-select" required>
+                                <option value="">Loading categories...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="incomeSourceName">Employer / Income Source Name</label>
+                        <input type="text" id="incomeSourceName" class="form-control" placeholder="e.g. Infosys Technologies Ltd" required>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="incomeGrossAmount">Gross Amount</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input type="number" id="incomeGrossAmount" class="form-control font-bold" placeholder="0.00" min="0" step="100" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="incomeExemptAmount">Exempt Amount</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input type="number" id="incomeExemptAmount" class="form-control" placeholder="0.00" min="0" step="100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="incomeDate">Credit Date</label>
+                            <input type="date" id="incomeDate" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="incomeDescription">Reference</label>
+                            <input type="text" id="incomeDescription" class="form-control" placeholder="Optional details">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="incomeNotes">Filing Remarks</label>
+                        <textarea id="incomeNotes" class="form-control" rows="2" placeholder="Context notes for tax filing review"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addIncomeModal')">Cancel</button>
+                    <button type="submit" id="saveIncomeBtn" class="btn btn-primary">Save Income</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/income.js"></script>
+</body>
+</html>

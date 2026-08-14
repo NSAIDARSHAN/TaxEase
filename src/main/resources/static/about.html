@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Project - TaxEase Direct Tax Portal</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="/index.html" class="nav-brand">
+                <div class="brand-icon">₹</div>
+                <span>TaxEase</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="/index.html" class="nav-link">Home</a></li>
+                <li><a href="/features.html" class="nav-link">Architecture</a></li>
+                <li><a href="/comparison.html" class="nav-link">Regime Comparison</a></li>
+                <li><a href="/calculator.html" class="nav-link">Tax Calculator</a></li>
+                <li><a href="/learn.html" class="nav-link">Tax Rules (FY 24-25)</a></li>
+                <li><a href="/about.html" class="nav-link active">About Project</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="/login.html" class="btn btn-secondary btn-sm">Sign In</a>
+                <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 2.5rem 1.25rem;">
+        <div style="max-width: 860px; margin: 0 auto;">
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
+                <span class="badge badge-primary">Department of Computer Science & Engineering</span>
+                <span class="badge badge-secondary">Final Year Major Project</span>
+            </div>
+            
+            <h1 style="margin-bottom: 0.75rem;">Project Abstract & Architectural Overview</h1>
+            <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 2rem;">
+                <strong>TaxEase</strong> is an engineering capstone software system designed to compute, optimize, and record Indian individual direct tax liabilities. The project solves the real-world challenge introduced by multiple concurrent tax regimes (Old vs Section 115BAC New Regime) by pairing a zero-hardcoding database rule engine with an exact, deterministic Java mathematical pipeline.
+            </p>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">1. Motivation & Problem Statement</h3>
+                </div>
+                <p>
+                    With the introduction of Section 115BAC in the Finance Act and subsequent major amendments in Union Budget 2023 and Union Budget 2024, Indian individual taxpayers face a complex decision:
+                </p>
+                <ul style="padding-left: 1.25rem; color: var(--text-muted); font-size: 0.875rem; line-height: 1.6; margin-bottom: 0.75rem;">
+                    <li><strong>New Tax Regime:</strong> Offers significantly lower progressive slab rates and an increased standard deduction (₹75,000) alongside full Section 87A rebate up to ₹7,00,000, but forfeits Chapter VI-A deductions.</li>
+                    <li><strong>Old Tax Regime:</strong> Retains full deductions under Sections 80C, 80CCD(1B), 80D, and Section 24(b) home loan interest, but has higher progressive slab rates.</li>
+                </ul>
+                <p style="margin-bottom: 0;">
+                    TaxEase mathematically evaluates the exact inflection point (break-even deduction threshold) for any taxpayer profile and eliminates guesswork through verified calculation.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">2. Engineering & Technical Stack</h3>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Backend Architecture</h4>
+                        <ul style="padding-left: 1.25rem; font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6;">
+                            <li><strong>Language / Runtime:</strong> Java 17 LTS</li>
+                            <li><strong>Framework:</strong> Spring Boot 3.3 (Web, Data JPA, Security 6)</li>
+                            <li><strong>Security:</strong> Stateless JWT authentication (jjwt 0.12.6), BCrypt-12</li>
+                            <li><strong>Relational DB:</strong> MySQL 8.0 with InnoDB & foreign key constraints</li>
+                            <li><strong>Testing:</strong> JUnit 5, Mockito (100% boundary slab coverage)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Frontend Architecture</h4>
+                        <ul style="padding-left: 1.25rem; font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6;">
+                            <li><strong>Markup / Structure:</strong> Semantic HTML5</li>
+                            <li><strong>Styling:</strong> Custom Vanilla CSS3 Design System</li>
+                            <li><strong>Scripting:</strong> Modular Vanilla JavaScript (ES6+)</li>
+                            <li><strong>Network Client:</strong> Reusable Fetch API with Bearer token injection</li>
+                            <li><strong>Charts:</strong> Chart.js (Doughnut & comparative bar graphs)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 0;">
+                <div class="card-header">
+                    <h3 class="card-title">3. Key Architectural Principles</h3>
+                </div>
+                <ul style="padding-left: 1.25rem; font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;">
+                    <li><strong>Decoupled Calculation Engine:</strong> The tax engine executes strictly in the Java backend using <code>BigDecimal</code> with legal Section 288A/288B roundings. No calculation logic exists in JavaScript.</li>
+                    <li><strong>Zero Hardcoded Rules:</strong> Slabs, rebate limits, standard deductions, and deduction caps are retrieved from database tables per financial year.</li>
+                    <li><strong>AI Boundary Separation:</strong> The AI explanation subsystem is read-only and strictly explains verified calculation outputs without ever independently computing taxes.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span>&copy; 2026 TaxEase Project Team. Developed for Final Year Engineering Capstone.</span>
+                <span>Academic Project Demo</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

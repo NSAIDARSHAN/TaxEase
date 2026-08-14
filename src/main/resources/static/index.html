@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaxEase - Personal Direct Tax Management & Regime Optimization Engine</title>
+    <meta name="description" content="TaxEase is an engineering capstone direct tax management portal providing deterministic calculation, multi-regime optimization, and statutory deduction enforcement.">
+    <link rel="stylesheet" href="/css/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- Institutional Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="/index.html" class="nav-brand">
+                <div class="brand-icon">₹</div>
+                <span>TaxEase</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="/index.html" class="nav-link active">Home</a></li>
+                <li><a href="/features.html" class="nav-link">Architecture</a></li>
+                <li><a href="/comparison.html" class="nav-link">Regime Comparison</a></li>
+                <li><a href="/calculator.html" class="nav-link">Tax Calculator</a></li>
+                <li><a href="/learn.html" class="nav-link">Tax Rules (FY 24-25)</a></li>
+                <li><a href="/about.html" class="nav-link">About Project</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="/login.html" class="btn btn-secondary btn-sm">Sign In</a>
+                <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Project Hero & Quick Tool -->
+    <section style="padding: 2.5rem 0 2rem; background-color: var(--bg-surface); border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.5rem; align-items: start;">
+                <div>
+                    <div style="display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+                        <span class="badge badge-primary">B.Tech CSE Capstone Project</span>
+                        <span class="badge badge-secondary">FY 2024-25 / AY 2025-26</span>
+                    </div>
+                    
+                    <h1 style="font-size: 2rem; margin-bottom: 0.75rem;">
+                        Direct Tax Management & Regime Optimization Engine
+                    </h1>
+                    
+                    <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem;">
+                        A full-stack, deterministic Java system designed to solve the complexity of Indian individual direct taxation. Evaluates the <strong>New Tax Regime (Section 115BAC)</strong> against the <strong>Old Tax Regime</strong>, enforces statutory Chapter VI-A investment limits, and computes exact tax liabilities with Section 288A/288B legal rounding.
+                    </p>
+
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <a href="/comparison.html" class="btn btn-primary btn-lg">Run Regime Comparison</a>
+                        <a href="/calculator.html" class="btn btn-secondary btn-lg">Open Detailed Calculator</a>
+                    </div>
+                </div>
+
+                <!-- Quick Simulation Widget -->
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Quick Tax Estimator</h3>
+                            <div class="card-subtitle">Immediate dual-regime simulation</div>
+                        </div>
+                        <span class="badge badge-success">Live Engine</span>
+                    </div>
+
+                    <form id="heroQuickCalcForm">
+                        <div class="form-group">
+                            <label class="form-label" for="heroSalary">Annual Gross Salary</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input type="number" id="heroSalary" class="form-control font-bold" value="1200000" min="0" step="10000" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="heroDeductions">Total Eligible Deductions (80C, 80D, 24b)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input type="number" id="heroDeductions" class="form-control" value="150000" min="0" step="5000">
+                            </div>
+                            <div class="form-text">Evaluated under Old Regime rules and standard statutory limits.</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Calculate & Compare</button>
+                    </form>
+
+                    <div id="heroResultArea" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-light);">
+                        <div class="breakdown-row">
+                            <span class="text-muted">New Regime Tax:</span>
+                            <span id="heroNewTax" class="font-bold text-primary">₹72,800.00</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <span class="text-muted">Old Regime Tax:</span>
+                            <span id="heroOldTax" class="font-bold">₹1,17,000.00</span>
+                        </div>
+                        <div id="heroSavingsBadge" class="alert alert-success" style="margin-top: 0.75rem; margin-bottom: 0; padding: 0.5rem 0.75rem; font-size: 0.8125rem;">
+                            Based on declared figures, New Regime is estimated to save ₹44,200.00 in tax liability.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engineering Objectives & System Capabilities -->
+    <section style="padding: 3rem 0;">
+        <div class="container">
+            <div style="margin-bottom: 2rem;">
+                <h2>System Architecture & Engineering Capabilities</h2>
+                <p>Designed with clean architectural boundaries between rule storage, deterministic computation, and presentation.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3 style="margin-bottom: 0.5rem;">1. Deterministic Calculation Pipeline</h3>
+                    <p style="font-size: 0.875rem;">
+                        Built in Java using <code>BigDecimal</code> with <code>ROUND_HALF_UP</code> precision. Enforces a 13-step pipeline compliant with Sections 10(13A), 16(ia), 87A, 115BAC, 288A, and 288B of the Income Tax Act.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 0.5rem;">2. Dual-Regime Optimizer</h3>
+                    <p style="font-size: 0.875rem;">
+                        Single financial submission evaluates New Regime vs Old Regime simultaneously. Accurately determines the break-even deduction threshold and identifies the lower liability.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 0.5rem;">3. Progressive Statutory Capping</h3>
+                    <p style="font-size: 0.875rem;">
+                        Dynamically validates investment claims against Section 80C (₹1.5L), Section 80CCD(1B) (₹50k), and Section 24(b) (₹2L) ceilings before allowing deduction benefits.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Budget 2024 Slabs Summary Table -->
+    <section style="padding: 2.5rem 0; background-color: var(--bg-surface); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <div style="margin-bottom: 1.5rem;">
+                <h2>Statutory Tax Slabs Reference (FY 2024-25)</h2>
+                <p>Applicable for Assessment Year 2025-26 under Union Budget 2024 provisions.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">New Tax Regime (Section 115BAC)</h3>
+                            <div class="card-subtitle">Standard Deduction: ₹75,000 | Section 87A Full Rebate: Up to ₹7,00,000</div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr><th>Taxable Income Bracket</th><th class="text-end">Tax Rate</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>₹0 to ₹3,00,000</td><td class="text-end font-bold">0% (Nil)</td></tr>
+                                <tr><td>₹3,00,001 to ₹7,00,000</td><td class="text-end font-bold">5%</td></tr>
+                                <tr><td>₹7,00,001 to ₹10,00,000</td><td class="text-end font-bold">10%</td></tr>
+                                <tr><td>₹10,00,001 to ₹12,00,000</td><td class="text-end font-bold">15%</td></tr>
+                                <tr><td>₹12,00,001 to ₹15,00,000</td><td class="text-end font-bold">20%</td></tr>
+                                <tr><td>Above ₹15,00,000</td><td class="text-end font-bold text-danger">30%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Old Tax Regime (With Chapter VI-A)</h3>
+                            <div class="card-subtitle">Standard Deduction: ₹50,000 | Section 87A Rebate: Up to ₹5,00,000</div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr><th>Taxable Income Bracket</th><th class="text-end">Tax Rate</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>₹0 to ₹2,50,000</td><td class="text-end font-bold">0% (Nil)</td></tr>
+                                <tr><td>₹2,50,001 to ₹5,00,000</td><td class="text-end font-bold">5%</td></tr>
+                                <tr><td>₹5,00,001 to ₹10,00,000</td><td class="text-end font-bold">20%</td></tr>
+                                <tr><td>Above ₹10,00,000</td><td class="text-end font-bold text-danger">30%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Institutional Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="nav-brand" style="margin-bottom: 0.5rem;">
+                        <div class="brand-icon">₹</div>
+                        <span>TaxEase</span>
+                    </div>
+                    <p style="font-size: 0.8125rem; margin-bottom: 0.75rem;">
+                        Final Year Major Project submitted in partial fulfillment of the requirements for the degree of <strong>Bachelor of Technology in Computer Science & Engineering</strong>.
+                    </p>
+                    <span class="badge badge-secondary">Java 17 • Spring Boot 3.3 • MySQL 8.0</span>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Computational Tools</h5>
+                    <ul class="footer-links">
+                        <li><a href="/calculator.html">Detailed Calculator</a></li>
+                        <li><a href="/comparison.html">Regime Optimizer</a></li>
+                        <li><a href="/learn.html">Statutory Rules Guide</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Documentation</h5>
+                    <ul class="footer-links">
+                        <li><a href="/about.html">Project Abstract</a></li>
+                        <li><a href="/features.html">System Architecture</a></li>
+                        <li><a href="/learn.html">Section 87A Relief</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>User Portal</h5>
+                    <ul class="footer-links">
+                        <li><a href="/login.html">Taxpayer Sign In</a></li>
+                        <li><a href="/register.html">User Registration</a></li>
+                        <li><a href="/admin-dashboard.html">Admin Console</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 TaxEase Project Team. Developed for Academic Demonstration.</span>
+                <span>Statutory Disclaimer: Automated computational estimates based on configured rules; not legal tax advice.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/api.js"></script>
+    <script>
+        document.getElementById('heroQuickCalcForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const salary = Number(document.getElementById('heroSalary').value);
+            const deductions = Number(document.getElementById('heroDeductions').value);
+
+            try {
+                const res = await window.api.post('/api/tax/compare', {
+                    financialYear: '2024-25',
+                    grossSalary: salary,
+                    section80C: deductions,
+                    saveComparison: false
+                });
+
+                if (res && res.data) {
+                    const data = res.data;
+                    document.getElementById('heroNewTax').textContent = window.formatINR(data.newRegime.finalEstimatedLiability);
+                    document.getElementById('heroOldTax').textContent = window.formatINR(data.oldRegime.finalEstimatedLiability);
+                    document.getElementById('heroSavingsBadge').textContent = data.recommendationMessage;
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        });
+    </script>
+</body>
+</html>

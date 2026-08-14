@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Regime Comparison - TaxEase Direct Tax Portal</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/dashboard.html" class="nav-brand">
+                    <div class="brand-icon">₹</div>
+                    <span>TaxEase</span>
+                </a>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="sidebar-heading">MAIN WORKSPACE</li>
+                <li class="sidebar-item"><a href="/dashboard.html" class="sidebar-link"><span class="icon">📊</span> Overview</a></li>
+                <li class="sidebar-item"><a href="/calculator.html" class="sidebar-link"><span class="icon">🧮</span> Tax Calculator</a></li>
+                <li class="sidebar-item"><a href="/comparison.html" class="sidebar-link active"><span class="icon">⚖️</span> Regime Optimizer</a></li>
+
+                <li class="sidebar-heading">MANAGEMENT</li>
+                <li class="sidebar-item"><a href="/income.html" class="sidebar-link"><span class="icon">💼</span> Income Streams</a></li>
+                <li class="sidebar-item"><a href="/deductions.html" class="sidebar-link"><span class="icon">🛡️</span> Deductions & 80C</a></li>
+                <li class="sidebar-item"><a href="/documents.html" class="sidebar-link"><span class="icon">📁</span> Tax Documents</a></li>
+                <li class="sidebar-item"><a href="/history.html" class="sidebar-link"><span class="icon">📜</span> Saved Assessments</a></li>
+                <li class="sidebar-item"><a href="/reports.html" class="sidebar-link"><span class="icon">📄</span> Tax Statements</a></li>
+
+                <li class="sidebar-heading">TOOLS & AI</li>
+                <li class="sidebar-item"><a href="/ai-assistant.html" class="sidebar-link"><span class="icon">🤖</span> AI Assistant</a></li>
+                <li class="sidebar-item"><a href="/notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications</a></li>
+                <li class="sidebar-item"><a href="/profile.html" class="sidebar-link"><span class="icon">👤</span> Taxpayer Profile</a></li>
+                <li class="sidebar-item"><a href="/settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="user-avatar">U</div>
+                        <div class="user-info">
+                            <div class="user-name">Taxpayer</div>
+                            <div class="user-role">Resident User</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="handleLogout()" title="Sign Out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title">Tax Regime Comparison & Optimizer</div>
+                <div class="topbar-actions">
+                    <span class="badge badge-primary">Dual-Regime Engine</span>
+                </div>
+            </header>
+
+            <main class="content-body">
+                <!-- Top Form Container -->
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <form id="compareForm">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Enter Financial Information</h3>
+                                <div class="card-subtitle">Submit once to evaluate both New and Old regimes under configured tax rules</div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                <label for="financialYear" style="font-size: 0.8125rem; font-weight: 600; color: var(--text-muted);">FINANCIAL YEAR:</label>
+                                <select id="financialYear" class="form-select" style="width: auto; font-size: 0.8125rem;">
+                                    <option value="2024-25" selected>FY 2024-25 (AY 2025-26)</option>
+                                    <option value="2023-24">FY 2023-24 (AY 2024-25)</option>
+                                    <option value="2025-26">FY 2025-26 (AY 2026-27)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid-4" style="margin-bottom: 0.75rem;">
+                            <div class="form-group">
+                                <label class="form-label" for="grossSalary">Gross Salary</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" id="grossSalary" class="form-control font-bold" value="1275000" min="0" step="5000">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="section80C">Section 80C Claims</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" id="section80C" class="form-control" value="150000" min="0">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="section80D">Section 80D Mediclaim</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" id="section80D" class="form-control" value="25000" min="0">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="homeLoanInterest24B">Home Loan Interest 24(b)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" id="homeLoanInterest24B" class="form-control" value="0" min="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Expandable Advanced Section -->
+                        <details style="margin-bottom: 1rem; font-size: 0.875rem;">
+                            <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">+ Additional Parameters (HRA, NPS 80CCD, Other Incomes)</summary>
+                            <div class="grid-4" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-light);">
+                                <div class="form-group">
+                                    <label class="form-label" for="basicSalary">Basic Salary</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">₹</span>
+                                        <input type="number" id="basicSalary" class="form-control" value="600000">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="hraReceived">HRA Received</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">₹</span>
+                                        <input type="number" id="hraReceived" class="form-control" value="200000">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="rentPaid">Rent Paid</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">₹</span>
+                                        <input type="number" id="rentPaid" class="form-control" value="180000">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="section80CCD1B">80CCD(1B) NPS</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">₹</span>
+                                        <input type="number" id="section80CCD1B" class="form-control" value="50000">
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
+
+                        <button type="submit" id="compareSubmitBtn" class="btn btn-primary btn-block">
+                            Run Side-by-Side Comparison
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Comparison Results View -->
+                <div id="comparisonResultsArea" style="display: none;">
+                    <!-- Optimization Result Alert -->
+                    <div id="recommendationBanner" class="alert alert-success" style="margin-bottom: 1.5rem;">
+                        <div style="width: 100%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+                            <div>
+                                <strong>Optimization Recommendation:</strong>
+                                <div id="recommendationText" style="margin-top: 0.25rem;">Analyzing recommendation...</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <span style="font-size: 0.75rem; text-transform: uppercase;">Estimated Tax Savings:</span>
+                                <div id="savingsAmount" class="font-bold" style="font-size: 1.25rem;">₹0.00</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dual Cards Grid -->
+                    <div class="grid-2" style="margin-bottom: 1.5rem;">
+                        <!-- New Regime Card -->
+                        <div id="newRegimeCard" class="regime-card">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <h4>New Tax Regime (Section 115BAC)</h4>
+                                <span class="badge badge-primary">Budget 2024 Slabs</span>
+                            </div>
+                            <div id="newFinalTax" class="regime-tax-amount font-bold text-primary">₹0.00</div>
+                            <div style="font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 1rem;">Effective Rate: <strong id="newEffRate">0%</strong></div>
+
+                            <div class="breakdown-row"><span class="text-muted">Gross Income:</span><span id="newGross" class="font-bold">₹0.00</span></div>
+                            <div class="breakdown-row"><span class="text-muted">Standard Deduction:</span><span id="newStdDed" class="text-emerald font-bold">₹0.00</span></div>
+                            <div class="breakdown-row"><span class="text-muted">Chapter VI-A Deductions:</span><span id="newDeductions" class="text-emerald font-bold">₹0.00</span></div>
+                            <div class="breakdown-row"><span class="text-muted">Net Taxable Income:</span><span id="newTaxable" class="font-bold">₹0.00</span></div>
+                            <div class="breakdown-row"><span class="text-muted">Gross Slab Tax:</span><span id="newGrossTax" class="font-bold">₹0.00</span></div>
+                            <div class="breakdown-row"><span class="text-muted">Section 87A Rebate:</span><span id="newRebate" class="text-emerald font-bold">₹0.00</span></div>
+                            <div class="breakdown-row"><span class="text-muted">Health & Edu Cess (4%):</span><span id="newCess" class="font-bold">₹0.00</span></div>
+                        </div>
+
+                        <!-- Old Regime Card -->
+                        <div id="oldRegimeCard" class="regime-card">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <h4>Old Tax Regime (With Deductions)</h4>
+                                <span class="badge badge-secondary">Traditional Slabs</span>
+                            </div>
+                            <div id="oldFinalTax" class="regime-tax-amount font-bold">₹0.00</div>
+                            <div style="font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 1rem;">Effective Rate: <strong id="oldEffRate">0%</strong></div>
+
+                            <div class="breakdown-row"><span class="text-muted">Gross Income:</span><span id="oldGross" class="font-bold">₹0.00</span></div>
+                            <div class="breakdown-row"><span class="text-muted">Standard Deduction:</span><span id="oldStdDed" class="text-emerald font-bold">₹0.00</span></div>
+                            <div class="breakdown-row"><span class="text-muted">Chapter VI-A Deductions:</span><span id="oldDeductions" class="text-emerald font-bold">₹0.00</span></div>
+                            <div class="breakdown-row"><span class="text-muted">Net Taxable Income:</span><span id="oldTaxable" class="font-bold">₹0.00</span></div>
+                            <div class="breakdown-row"><span class="text-muted">Gross Slab Tax:</span><span id="oldGrossTax" class="font-bold">₹0.00</span></div>
+                            <div class="breakdown-row"><span class="text-muted">Section 87A Rebate:</span><span id="oldRebate" class="text-emerald font-bold">₹0.00</span></div>
+                            <div class="breakdown-row"><span class="text-muted">Health & Edu Cess (4%):</span><span id="oldCess" class="font-bold">₹0.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Comparison Chart Card -->
+                    <div class="card" style="margin-bottom: 1.5rem;">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Comparative Metrics Breakdown</h3>
+                                <div class="card-subtitle">Comparing Deductions, Taxable Base, and Final Liability</div>
+                            </div>
+                        </div>
+                        <div style="height: 220px; position: relative;">
+                            <canvas id="comparisonChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Statutory Disclaimer Alert -->
+                    <div class="alert alert-info" style="font-size: 0.8125rem; line-height: 1.4; margin-bottom: 0;">
+                        <div>
+                            <strong>Statutory Disclaimer:</strong>
+                            <span id="statutoryDisclaimer">
+                                This comparison is an automated mathematical estimate based on the financial parameters provided and currently configured tax rules for the selected financial year. It does not constitute formal legal or professional tax advice.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/comparison.js"></script>
+</body>
+</html>

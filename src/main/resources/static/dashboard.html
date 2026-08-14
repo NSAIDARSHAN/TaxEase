@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taxpayer Dashboard - TaxEase Portal</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/dashboard.html" class="nav-brand">
+                    <div class="brand-icon">₹</div>
+                    <span>TaxEase</span>
+                </a>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="sidebar-heading">MAIN WORKSPACE</li>
+                <li class="sidebar-item"><a href="/dashboard.html" class="sidebar-link active"><span class="icon">📊</span> Overview</a></li>
+                <li class="sidebar-item"><a href="/calculator.html" class="sidebar-link"><span class="icon">🧮</span> Tax Calculator</a></li>
+                <li class="sidebar-item"><a href="/comparison.html" class="sidebar-link"><span class="icon">⚖️</span> Regime Optimizer</a></li>
+
+                <li class="sidebar-heading">MANAGEMENT</li>
+                <li class="sidebar-item"><a href="/income.html" class="sidebar-link"><span class="icon">💼</span> Income Streams</a></li>
+                <li class="sidebar-item"><a href="/deductions.html" class="sidebar-link"><span class="icon">🛡️</span> Deductions & 80C</a></li>
+                <li class="sidebar-item"><a href="/documents.html" class="sidebar-link"><span class="icon">📁</span> Tax Documents</a></li>
+                <li class="sidebar-item"><a href="/history.html" class="sidebar-link"><span class="icon">📜</span> Saved Assessments</a></li>
+                <li class="sidebar-item"><a href="/reports.html" class="sidebar-link"><span class="icon">📄</span> Tax Statements</a></li>
+
+                <li class="sidebar-heading">TOOLS & AI</li>
+                <li class="sidebar-item"><a href="/ai-assistant.html" class="sidebar-link"><span class="icon">🤖</span> AI Assistant</a></li>
+                <li class="sidebar-item"><a href="/notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications</a></li>
+                <li class="sidebar-item"><a href="/profile.html" class="sidebar-link"><span class="icon">👤</span> Taxpayer Profile</a></li>
+                <li class="sidebar-item"><a href="/settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="user-avatar">U</div>
+                        <div class="user-info">
+                            <div class="user-name">Taxpayer</div>
+                            <div class="user-role">Resident User</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="handleLogout()" title="Sign Out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div>
+                    <h2 id="welcomeHeading" style="font-size: 1.15rem; font-weight: 700; margin: 0; color: var(--text-main);">Welcome to TaxEase</h2>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">Direct taxation workspace & compliance overview</div>
+                </div>
+                <div class="topbar-actions">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label for="dashboardFySelect" style="font-size: 0.8125rem; font-weight: 600; color: var(--text-muted);">FINANCIAL YEAR:</label>
+                        <select id="dashboardFySelect" class="form-select" style="width: auto; font-size: 0.8125rem;">
+                            <option value="2024-25" selected>FY 2024-25 (AY 2025-26)</option>
+                            <option value="2023-24">FY 2023-24 (AY 2024-25)</option>
+                            <option value="2025-26">FY 2025-26 (AY 2026-27)</option>
+                        </select>
+                    </div>
+                    <a href="/calculator.html" class="btn btn-primary btn-sm">+ New Assessment</a>
+                </div>
+            </header>
+
+            <main class="content-body">
+                <!-- Last Calculation Banner -->
+                <div id="lastCalcBanner" style="display: none; margin-bottom: 1.25rem;"></div>
+
+                <!-- Primary Financial Stat Cards -->
+                <div class="grid-4" style="margin-bottom: 1.5rem;">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Gross Income</span>
+                        <div id="dashGrossIncome" class="stat-value">₹0.00</div>
+                        <div class="stat-trend">All recorded income heads</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-label">Total Allowed Deductions</span>
+                        <div id="dashEligibleDeductions" class="stat-value text-emerald">₹0.00</div>
+                        <div class="stat-trend">Chapter VI-A statutory capped</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-label">Net Taxable Base (288A)</span>
+                        <div id="dashTaxableIncome" class="stat-value">₹0.00</div>
+                        <div class="stat-trend">After standard & 80C deductions</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-label">Estimated Tax Liability</span>
+                        <div id="dashEstimatedTax" class="stat-value text-primary">₹0.00</div>
+                        <div class="stat-trend">Regime: <strong id="dashSelectedRegime" class="font-bold">Analyzing...</strong></div>
+                    </div>
+                </div>
+
+                <!-- 3 Chart.js Visualizations Row -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; margin-bottom: 1.5rem;">
+                    <!-- 1. Income Breakdown -->
+                    <div class="card" style="margin-bottom: 0;">
+                        <div class="card-header" style="padding-bottom: 0.5rem;">
+                            <div>
+                                <h3 class="card-title" style="font-size: 0.875rem;">1. Income by Head</h3>
+                                <div class="card-subtitle" style="font-size: 0.75rem;">Salary, Property, Business, Other</div>
+                            </div>
+                        </div>
+                        <div style="height: 180px; position: relative;">
+                            <canvas id="dashIncomeChart"></canvas>
+                            <div id="incomeChartEmpty" class="empty-state" style="display: none; height: 100%; justify-content: center; align-items: center; padding: 0;">
+                                <div style="font-size: 0.8125rem; color: var(--text-muted); text-align: center;">
+                                    💼 No income recorded yet.<br>
+                                    <a href="/income.html" style="font-size: 0.75rem; color: var(--primary);">+ Record Income Stream</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Deduction Breakdown -->
+                    <div class="card" style="margin-bottom: 0;">
+                        <div class="card-header" style="padding-bottom: 0.5rem;">
+                            <div>
+                                <h3 class="card-title" style="font-size: 0.875rem;">2. Deductions by Section</h3>
+                                <div class="card-subtitle" style="font-size: 0.75rem;">80C, 80D, 80CCD, 24(b)</div>
+                            </div>
+                        </div>
+                        <div style="height: 180px; position: relative;">
+                            <canvas id="dashDeductionChart"></canvas>
+                            <div id="deductionChartEmpty" class="empty-state" style="display: none; height: 100%; justify-content: center; align-items: center; padding: 0;">
+                                <div style="font-size: 0.8125rem; color: var(--text-muted); text-align: center;">
+                                    🛡️ No deductions recorded.<br>
+                                    <a href="/deductions.html" style="font-size: 0.75rem; color: var(--primary);">+ Claim 80C / 80D Proofs</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Tax Trend & Multi-Year -->
+                    <div class="card" style="margin-bottom: 0;">
+                        <div class="card-header" style="padding-bottom: 0.5rem;">
+                            <div>
+                                <h3 class="card-title" style="font-size: 0.875rem;">3. Assessment Trend</h3>
+                                <div class="card-subtitle" style="font-size: 0.75rem;">Income vs Tax Liability (₹)</div>
+                            </div>
+                        </div>
+                        <div style="height: 180px; position: relative;">
+                            <canvas id="dashTrendChart"></canvas>
+                            <div id="trendChartEmpty" class="empty-state" style="display: none; height: 100%; justify-content: center; align-items: center; padding: 0;">
+                                <div style="font-size: 0.8125rem; color: var(--text-muted); text-align: center;">
+                                    📊 Trend appears after running an assessment.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lower Row: Recent Assessments Table & Activity Feed -->
+                <div style="display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 1.25rem;">
+                    <!-- Recent Calculations Table -->
+                    <div class="card" style="margin-bottom: 0;">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Recent Tax Assessments</h3>
+                                <div class="card-subtitle">Saved calculations with deterministic audit logs</div>
+                            </div>
+                            <a href="/history.html" class="btn btn-sm btn-outline">All History →</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>FY</th>
+                                        <th>Regime</th>
+                                        <th class="text-end">Gross</th>
+                                        <th class="text-end">Tax Payable</th>
+                                        <th>Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentCalcsTableBody">
+                                    <tr><td colspan="7" class="text-center text-muted py-4">Loading saved assessments...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity / Audit Feed -->
+                    <div class="card" style="margin-bottom: 0;">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Recent Activity</h3>
+                                <div class="card-subtitle">Account audit trail</div>
+                            </div>
+                        </div>
+                        <div id="activityFeedContainer">
+                            <p class="text-center text-muted py-4">Loading activity trail...</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

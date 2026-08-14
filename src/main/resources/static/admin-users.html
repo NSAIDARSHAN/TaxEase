@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taxpayer Accounts - TaxEase Admin Console</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/admin-dashboard.html" class="nav-brand">
+                    <div class="brand-icon" style="background-color: var(--danger);">🛡️</div>
+                    <span>TaxEase Admin</span>
+                </a>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="sidebar-heading">ADMIN CONSOLE</li>
+                <li class="sidebar-item"><a href="/admin-dashboard.html" class="sidebar-link"><span class="icon">📊</span> System Metrics</a></li>
+                <li class="sidebar-item"><a href="/admin-users.html" class="sidebar-link active"><span class="icon">👥</span> Taxpayer Accounts</a></li>
+                <li class="sidebar-item"><a href="/admin-tax-rules.html" class="sidebar-link"><span class="icon">⚙️</span> Tax Slabs & Rules</a></li>
+                <li class="sidebar-item"><a href="/admin-financial-years.html" class="sidebar-link"><span class="icon">📅</span> Financial Years</a></li>
+                <li class="sidebar-item"><a href="/admin-content.html" class="sidebar-link"><span class="icon">📝</span> Guidance Articles</a></li>
+                <li class="sidebar-item"><a href="/admin-activity.html" class="sidebar-link"><span class="icon">📜</span> Security Audit Logs</a></li>
+
+                <li class="sidebar-heading">WORKSPACE</li>
+                <li class="sidebar-item"><a href="/dashboard.html" class="sidebar-link"><span class="icon">🔄</span> Taxpayer Portal</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="user-avatar" style="background-color: var(--danger);">A</div>
+                        <div class="user-info">
+                            <div class="user-name">Administrator</div>
+                            <div class="user-role">System Admin</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="handleLogout()" title="Sign Out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title">Taxpayer Accounts Management</div>
+            </header>
+
+            <main class="content-body">
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header" style="flex-wrap: wrap; gap: 0.75rem;">
+                        <div>
+                            <h3 class="card-title">Registered User Directory</h3>
+                            <div class="card-subtitle">Manage taxpayer identities, verify PAN records, and control account active status</div>
+                        </div>
+
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <input type="text" id="adminUserSearchInput" class="form-control" placeholder="Search name, email, PAN..." style="width: 220px; font-size: 0.8125rem;">
+                            
+                            <select id="adminUserStatusFilter" class="form-select" style="width: auto; font-size: 0.8125rem;">
+                                <option value="">All Statuses</option>
+                                <option value="ACTIVE">Active Users</option>
+                                <option value="INACTIVE">Deactivated</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>Taxpayer Name & Email</th>
+                                    <th>PAN</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th class="text-center">Assessments</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminUsersTableBody">
+                                <tr><td colspan="7" class="text-center text-muted py-4">Loading users...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

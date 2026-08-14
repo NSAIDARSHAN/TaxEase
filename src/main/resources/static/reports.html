@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Statements - TaxEase Direct Tax Portal</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/dashboard.html" class="nav-brand">
+                    <div class="brand-icon">₹</div>
+                    <span>TaxEase</span>
+                </a>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="sidebar-heading">MAIN WORKSPACE</li>
+                <li class="sidebar-item"><a href="/dashboard.html" class="sidebar-link"><span class="icon">📊</span> Overview</a></li>
+                <li class="sidebar-item"><a href="/calculator.html" class="sidebar-link"><span class="icon">🧮</span> Tax Calculator</a></li>
+                <li class="sidebar-item"><a href="/comparison.html" class="sidebar-link"><span class="icon">⚖️</span> Regime Optimizer</a></li>
+
+                <li class="sidebar-heading">MANAGEMENT</li>
+                <li class="sidebar-item"><a href="/income.html" class="sidebar-link"><span class="icon">💼</span> Income Streams</a></li>
+                <li class="sidebar-item"><a href="/deductions.html" class="sidebar-link"><span class="icon">🛡️</span> Deductions & 80C</a></li>
+                <li class="sidebar-item"><a href="/documents.html" class="sidebar-link"><span class="icon">📁</span> Tax Documents</a></li>
+                <li class="sidebar-item"><a href="/history.html" class="sidebar-link"><span class="icon">📜</span> Saved Assessments</a></li>
+                <li class="sidebar-item"><a href="/reports.html" class="sidebar-link active"><span class="icon">📄</span> Tax Statements</a></li>
+
+                <li class="sidebar-heading">TOOLS & AI</li>
+                <li class="sidebar-item"><a href="/ai-assistant.html" class="sidebar-link"><span class="icon">🤖</span> AI Assistant</a></li>
+                <li class="sidebar-item"><a href="/notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications</a></li>
+                <li class="sidebar-item"><a href="/profile.html" class="sidebar-link"><span class="icon">👤</span> Taxpayer Profile</a></li>
+                <li class="sidebar-item"><a href="/settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="user-avatar">U</div>
+                        <div class="user-info">
+                            <div class="user-name">Taxpayer</div>
+                            <div class="user-role">Resident User</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="handleLogout()" title="Sign Out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title">Annual Tax Statement & Summary</div>
+                <div class="topbar-actions">
+                    <select id="reportFyFilter" class="form-select" style="width: auto; font-size: 0.8125rem;">
+                        <option value="2024-25" selected>FY 2024-25 (AY 2025-26)</option>
+                        <option value="2023-24">FY 2023-24 (AY 2024-25)</option>
+                        <option value="2025-26">FY 2025-26 (AY 2026-27)</option>
+                    </select>
+                    <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Print Statement</button>
+                </div>
+            </header>
+
+            <main class="content-body" style="max-width: 900px;">
+                <div class="card" style="margin-bottom: 1.5rem; border-top: 3px solid var(--primary);">
+                    <!-- Statement Header -->
+                    <div style="text-align: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-light);">
+                        <div style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; color: var(--primary); text-transform: uppercase; margin-bottom: 0.25rem;">TAX COMPLIANCE STATEMENT</div>
+                        <h2 style="margin: 0 0 0.35rem 0;">Annual Income Tax Computation Summary</h2>
+                        <div id="repFyDisplay" style="font-size: 0.875rem; color: var(--text-muted); font-weight: 500;">Financial Year 2024-25 (Assessment Year 2025-26)</div>
+                    </div>
+
+                    <!-- Taxpayer Metadata Box -->
+                    <div class="grid-3" style="background-color: var(--bg-subtle); padding: 0.85rem 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light); margin-bottom: 1.5rem; font-size: 0.8125rem;">
+                        <div>
+                            <span class="text-muted">Taxpayer Name:</span><br>
+                            <strong id="repTaxpayerName">Taxpayer</strong>
+                        </div>
+                        <div>
+                            <span class="text-muted">PAN / Identifier:</span><br>
+                            <span class="mono font-bold" id="repTaxpayerPan">-</span>
+                        </div>
+                        <div>
+                            <span class="text-muted">Generated On:</span><br>
+                            <strong id="repGenDate">-</strong>
+                        </div>
+                    </div>
+
+                    <!-- Section I: Income Summary -->
+                    <h4 style="margin-bottom: 0.75rem; color: var(--primary); font-size: 0.9375rem;">I. Statement of Gross Total Income by Head</h4>
+                    <div class="table-responsive" style="margin-bottom: 1.5rem;">
+                        <table class="table" style="font-size: 0.8125rem;">
+                            <thead>
+                                <tr>
+                                    <th>Heads of Income</th>
+                                    <th class="text-end">Gross Amount</th>
+                                    <th class="text-end">Exempt (Sec 10)</th>
+                                    <th class="text-end">Taxable Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportIncomeBody">
+                                <tr><td colspan="4" class="text-center text-muted">Loading recorded income streams...</td></tr>
+                            </tbody>
+                            <tfoot>
+                                <tr style="font-weight: 700; background-color: var(--bg-subtle);">
+                                    <td>Gross Total Income (GTI)</td>
+                                    <td colspan="2"></td>
+                                    <td class="text-end text-primary" id="reportGtiTotal">₹0.00</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <!-- Section II: Deductions Summary -->
+                    <h4 style="margin-bottom: 0.75rem; color: var(--primary); font-size: 0.9375rem;">II. Deductions Allowed Under Chapter VI-A</h4>
+                    <div class="table-responsive" style="margin-bottom: 1.5rem;">
+                        <table class="table" style="font-size: 0.8125rem;">
+                            <thead>
+                                <tr>
+                                    <th>Section</th>
+                                    <th>Particulars</th>
+                                    <th class="text-end">Statutory Cap</th>
+                                    <th class="text-end">Allowed Eligible</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportDeductionsBody">
+                                <tr><td colspan="4" class="text-center text-muted">Loading deduction claims...</td></tr>
+                            </tbody>
+                            <tfoot>
+                                <tr style="font-weight: 700; background-color: var(--bg-subtle);">
+                                    <td colspan="3">Total Chapter VI-A Deductions</td>
+                                    <td class="text-end text-emerald font-bold" id="reportTotalDeductions">₹0.00</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <!-- Section III: Comparative Computation -->
+                    <h4 style="margin-bottom: 0.75rem; color: var(--primary); font-size: 0.9375rem;">III. Dual-Regime Tax Computation</h4>
+                    <div class="table-responsive" style="margin-bottom: 1rem;">
+                        <table class="table" style="font-size: 0.8125rem;">
+                            <thead>
+                                <tr>
+                                    <th>Computation Line Item</th>
+                                    <th class="text-end">New Tax Regime (115BAC)</th>
+                                    <th class="text-end">Old Tax Regime</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Gross Total Income</td><td class="text-end" id="repNewGross">₹0.00</td><td class="text-end" id="repOldGross">₹0.00</td></tr>
+                                <tr><td>Standard Deduction on Salary (Sec 16(ia))</td><td class="text-end text-emerald" id="repNewStdDed">₹0.00</td><td class="text-end text-emerald" id="repOldStdDed">₹0.00</td></tr>
+                                <tr><td>Chapter VI-A Deductions (80C, 80D, etc.)</td><td class="text-end text-emerald" id="repNewDeductions">₹0.00</td><td class="text-end text-emerald" id="repOldDeductions">₹0.00</td></tr>
+                                <tr class="font-bold"><td>Net Taxable Income (Rounded Sec 288A)</td><td class="text-end font-bold" id="repNewTaxable">₹0.00</td><td class="text-end font-bold" id="repOldTaxable">₹0.00</td></tr>
+                                <tr><td>Gross Slab Tax</td><td class="text-end" id="repNewGrossTax">₹0.00</td><td class="text-end" id="repOldGrossTax">₹0.00</td></tr>
+                                <tr><td>Section 87A Tax Rebate & Relief</td><td class="text-end text-emerald" id="repNewRebate">₹0.00</td><td class="text-end text-emerald" id="repOldRebate">₹0.00</td></tr>
+                                <tr><td>Health & Education Cess (4%)</td><td class="text-end" id="repNewCess">₹0.00</td><td class="text-end" id="repOldCess">₹0.00</td></tr>
+                                <tr style="font-weight: 700; background-color: var(--bg-subtle);">
+                                    <td>Final Tax Payable (Rounded Sec 288B)</td><td class="text-end text-primary font-bold" id="repNewFinalTax">₹0.00</td><td class="text-end font-bold" id="repOldFinalTax">₹0.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Recommended Scheme Box -->
+                    <div class="alert alert-success" style="margin-bottom: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; width: 100%;">
+                            <div>
+                                <strong id="repRecommendedRegimeBadge">RECOMMENDED: NEW TAX REGIME</strong><br>
+                                <span id="repTaxSavingsText" style="font-size: 0.8125rem;">Estimated Tax Savings: ₹0.00</span>
+                            </div>
+                            <span class="badge badge-success">Optimized</span>
+                        </div>
+                    </div>
+
+                    <!-- Section IV: Slab Computation for Selected Scheme -->
+                    <h4 style="margin-bottom: 0.75rem; color: var(--primary); font-size: 0.9375rem;">IV. Progressive Slab Breakdown (Recommended Scheme)</h4>
+                    <div class="table-responsive" style="margin-bottom: 1.5rem;">
+                        <table class="table" style="font-size: 0.8125rem;">
+                            <thead>
+                                <tr>
+                                    <th>Slab Bracket</th>
+                                    <th class="text-center">Tax Rate (%)</th>
+                                    <th class="text-end">Taxable Amount in Slab</th>
+                                    <th class="text-end">Tax in Slab</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportSlabsBody">
+                                <tr><td colspan="4" class="text-center text-muted">Loading slab computation...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Formal Legal Disclaimer -->
+                    <div class="alert alert-warning" style="margin-bottom: 0; font-size: 0.75rem; line-height: 1.5;">
+                        <div>
+                            <strong>STATUTORY DISCLAIMER:</strong><br>
+                            This computation statement is generated algorithmically by TaxEase based on user-entered financial data and prevailing provisions of the Income Tax Act, 1961 (including amendments in Finance Act 2024). It serves as an informative estimation tool for compliance planning and does not constitute formal legal, accounting, or certified chartered tax advice. Actual tax obligations may vary subject to official jurisdictional assessment.
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/reports.js"></script>
+</body>
+</html>

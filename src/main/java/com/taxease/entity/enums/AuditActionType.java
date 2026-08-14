@@ -1,0 +1,20 @@
+package com.taxease.entity.enums;
+
+/**
+ * System Audit Action Types.
+ */
+public enum AuditActionType {
+    USER_REGISTER,
+    USER_LOGIN,
+    USER_LOGOUT,
+    PASSWORD_CHANGE,
+    PROFILE_UPDATE,
+    TAX_CALCULATION_RUN,
+    TAX_ASSESSMENT_SAVED,
+    TAX_ASSESSMENT_DELETED,
+    DOCUMENT_UPLOAD,
+    DOCUMENT_DELETE,
+    ADMIN_USER_STATUS_CHANGE,
+    ADMIN_SLAB_UPDATE,
+    ADMIN_RULE_UPDATE
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tax Assistant - TaxEase Direct Tax Portal</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/dashboard.html" class="nav-brand">
+                    <div class="brand-icon">₹</div>
+                    <span>TaxEase</span>
+                </a>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="sidebar-heading">MAIN WORKSPACE</li>
+                <li class="sidebar-item"><a href="/dashboard.html" class="sidebar-link"><span class="icon">📊</span> Overview</a></li>
+                <li class="sidebar-item"><a href="/calculator.html" class="sidebar-link"><span class="icon">🧮</span> Tax Calculator</a></li>
+                <li class="sidebar-item"><a href="/comparison.html" class="sidebar-link"><span class="icon">⚖️</span> Regime Optimizer</a></li>
+
+                <li class="sidebar-heading">MANAGEMENT</li>
+                <li class="sidebar-item"><a href="/income.html" class="sidebar-link"><span class="icon">💼</span> Income Streams</a></li>
+                <li class="sidebar-item"><a href="/deductions.html" class="sidebar-link"><span class="icon">🛡️</span> Deductions & 80C</a></li>
+                <li class="sidebar-item"><a href="/documents.html" class="sidebar-link"><span class="icon">📁</span> Tax Documents</a></li>
+                <li class="sidebar-item"><a href="/history.html" class="sidebar-link"><span class="icon">📜</span> Saved Assessments</a></li>
+                <li class="sidebar-item"><a href="/reports.html" class="sidebar-link"><span class="icon">📄</span> Tax Statements</a></li>
+
+                <li class="sidebar-heading">TOOLS & AI</li>
+                <li class="sidebar-item"><a href="/ai-assistant.html" class="sidebar-link active"><span class="icon">🤖</span> AI Assistant</a></li>
+                <li class="sidebar-item"><a href="/notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications</a></li>
+                <li class="sidebar-item"><a href="/profile.html" class="sidebar-link"><span class="icon">👤</span> Taxpayer Profile</a></li>
+                <li class="sidebar-item"><a href="/settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="user-avatar">U</div>
+                        <div class="user-info">
+                            <div class="user-name">Taxpayer</div>
+                            <div class="user-role">Resident User</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="handleLogout()" title="Sign Out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title">AI Tax Explanation Assistant</div>
+                <div class="topbar-actions">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <label for="aiFySelect" style="font-size: 0.8125rem; font-weight: 600; color: var(--text-muted);">CONTEXT FY:</label>
+                        <select id="aiFySelect" class="form-select" style="width: auto; font-size: 0.8125rem;">
+                            <option value="2024-25" selected>FY 2024-25 (AY 2025-26)</option>
+                            <option value="2023-24">FY 2023-24 (AY 2024-25)</option>
+                            <option value="2025-26">FY 2025-26 (AY 2026-27)</option>
+                        </select>
+                    </div>
+                    <span class="badge badge-success">Grounded in Java Engine</span>
+                </div>
+            </header>
+
+            <main class="content-body" style="padding-bottom: 0.5rem;">
+                <div style="display: grid; grid-template-columns: 240px 1fr; gap: 1.25rem; height: calc(100vh - 150px);">
+                    <!-- Previous Sessions Panel -->
+                    <div class="card" style="margin-bottom: 0; display: flex; flex-direction: column; height: 100%; padding: 0.85rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                            <h4 style="font-size: 0.875rem; margin: 0;">Sessions</h4>
+                            <button class="btn btn-sm btn-primary" onclick="activeConversationUuid=null; document.getElementById('chatMessages').innerHTML=''; window.showToast('New session started', 'info');" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">+ New</button>
+                        </div>
+                        <div id="conversationThreadsList" style="flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.35rem;">
+                            <div class="text-muted" style="font-size:0.75rem; padding:0.5rem;">Loading threads...</div>
+                        </div>
+                        <div style="margin-top: auto; padding-top: 0.5rem; border-top: 1px solid var(--border-light); font-size: 0.6875rem; color: var(--text-subtle); line-height: 1.4;">
+                            ⚖️ <strong>Statutory Disclaimer:</strong> Explanations are grounded in verified rules and do not substitute certified chartered tax advice.
+                        </div>
+                    </div>
+
+                    <!-- Main Chat Panel -->
+                    <div style="display: flex; flex-direction: column; height: 100%;">
+                        <!-- Quick Question Pills -->
+                        <div style="display: flex; gap: 0.35rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+                            <button type="button" class="btn btn-sm btn-secondary" onclick="sendPrompt('Explain why New Regime is recommended over Old Regime')">💡 Why New Regime?</button>
+                            <button type="button" class="btn btn-sm btn-secondary" onclick="sendPrompt('How does Section 87A marginal relief work in Budget 2024?')">⚡ Section 87A Marginal Relief</button>
+                            <button type="button" class="btn btn-sm btn-secondary" onclick="sendPrompt('How is HRA exemption calculated under Section 10(13A)?')">🏠 HRA Exemption Formula</button>
+                            <button type="button" class="btn btn-sm btn-secondary" onclick="sendPrompt('What investments qualify under Section 80C and 80CCD(1B)?')">🛡️ 80C & 80CCD NPS Caps</button>
+                            <button type="button" class="btn btn-sm btn-secondary" onclick="sendPrompt('What are the statutory advance tax due dates and Section 234C interest penalties?')">📅 Advance Tax Due Dates</button>
+                        </div>
+
+                        <div class="chat-container" style="height: auto; flex-grow: 1;">
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="chat-bubble ai">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem; border-bottom:1px solid var(--border-light); padding-bottom:0.25rem;">
+                                        <strong style="color:var(--primary);">TaxEase AI Assistant</strong>
+                                        <span class="badge badge-success" style="font-size:0.6875rem;">Verified Engine Grounded</span>
+                                    </div>
+                                    Hello! I am your AI tax explanation assistant. I can help explain:
+                                    <ul style="margin: 0.5rem 0 0 1.25rem; line-height: 1.6; font-size: 0.8125rem;">
+                                        <li>Why a specific tax regime (New Section 115BAC vs Old) was recommended for your income.</li>
+                                        <li>How the <strong>Section 87A rebate and marginal relief</strong> operates under Union Budget 2024.</li>
+                                        <li>The statutory 3-rule formula for <strong>Section 10(13A) HRA exemption</strong>.</li>
+                                        <li>Deduction limits under Chapter VI-A (80C, 80D, 80CCD NPS, 24(b) Home Loan).</li>
+                                    </ul>
+                                    <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-muted);">
+                                        <em>All mathematical computations are executed by the deterministic Java engine; I explain the results and statutory rules. Click a suggestion above or type your question below.</em>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <form id="aiChatForm" class="chat-input-bar">
+                                <input type="text" id="aiMessageInput" class="form-control" placeholder="Ask a question about your tax assessment, Section 87A rebate, or deductions..." autocomplete="off" required>
+                                <button type="submit" class="btn btn-primary">Send</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/ai.js"></script>
+</body>
+</html>
